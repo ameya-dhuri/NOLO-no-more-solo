@@ -1,0 +1,97 @@
+venue_id,venue_name,activity_id,activity_name,location_id,location_name,latitude,longitude,peak_start_hour,peak_end_hour,avg_rating
+VEN_001,Borivali (SGNP) Food Hub #1,0,South Indian Breakfast (Dosa/Idli),19,Borivali (SGNP),19.22936,72.85696,8,11,4.6
+VEN_002,Mulund Food Hub #2,0,South Indian Breakfast (Dosa/Idli),22,Mulund,19.17585,72.93912,8,11,4.6
+VEN_003,Kandivali Food Hub #3,0,South Indian Breakfast (Dosa/Idli),18,Kandivali,19.19753,72.83823,8,11,4.7
+VEN_004,Kandivali Food Hub #1,1,Specialty Filter Coffee / Cafe Hop,18,Kandivali,19.20562,72.84356,16,19,4.3
+VEN_005,Santacruz Food Hub #2,1,Specialty Filter Coffee / Cafe Hop,12,Santacruz,19.07922,72.84062,16,19,4.5
+VEN_006,Ghatkopar Food Hub #3,1,Specialty Filter Coffee / Cafe Hop,21,Ghatkopar,19.09547,72.90649,16,19,4.5
+VEN_007,Borivali (SGNP) Food Hub #1,2,Street Food & Chaat Walk,19,Borivali (SGNP),19.22364,72.85507,18,21,4.6
+VEN_008,Vashi (Navi Mumbai) Food Hub #2,2,Street Food & Chaat Walk,23,Vashi (Navi Mumbai),19.07716,73.00086,18,21,4.9
+VEN_009,Ghatkopar Food Hub #3,2,Street Food & Chaat Walk,21,Ghatkopar,19.08363,72.91422,18,21,4.4
+VEN_010,Goregaon East Food Hub #1,3,Regional Thali Lunch,16,Goregaon East,19.16184,72.84564,12,14,4.5
+VEN_011,Chembur Food Hub #2,3,Regional Thali Lunch,9,Chembur,19.05663,72.8914,12,14,4.3
+VEN_012,Worli Sea Face Food Hub #3,3,Regional Thali Lunch,4,Worli Sea Face,19.00878,72.82807,12,14,4.3
+VEN_013,Kandivali Food Hub #1,4,Artisanal Bakery & Tea,18,Kandivali,19.20445,72.83312,16,18,4.3
+VEN_014,Matunga East Food Hub #2,4,Artisanal Bakery & Tea,7,Matunga East,19.02667,72.8551,16,18,4.1
+VEN_015,Worli Sea Face Food Hub #3,4,Artisanal Bakery & Tea,4,Worli Sea Face,19.01024,72.81825,16,18,4.0
+VEN_016,Goregaon East Entertainment Hub #1,5,Opening-Night Movie Screening,16,Goregaon East,19.16214,72.85935,19,22,4.6
+VEN_017,Chembur Entertainment Hub #2,5,Opening-Night Movie Screening,9,Chembur,19.05318,72.90341,19,22,4.9
+VEN_018,Kandivali Entertainment Hub #3,5,Opening-Night Movie Screening,18,Kandivali,19.20199,72.84275,19,22,4.2
+VEN_019,Lower Parel Entertainment Hub #1,6,Stand-up Comedy Open Mic,5,Lower Parel,18.99667,72.83871,19,22,4.2
+VEN_020,Dadar West Entertainment Hub #2,6,Stand-up Comedy Open Mic,6,Dadar West,19.01407,72.84381,19,22,4.7
+VEN_021,Girgaon Chowpatty Entertainment Hub #3,6,Stand-up Comedy Open Mic,3,Girgaon Chowpatty,18.95705,72.81093,19,22,4.7
+VEN_022,Chembur Entertainment Hub #1,7,Live Theatre / Drama Play,9,Chembur,19.04878,72.89793,18,21,4.4
+VEN_023,Worli Sea Face Entertainment Hub #2,7,Live Theatre / Drama Play,4,Worli Sea Face,19.0124,72.81308,18,21,4.5
+VEN_024,Juhu Entertainment Hub #3,7,Live Theatre / Drama Play,13,Juhu,19.10703,72.82636,18,21,4.8
+VEN_025,Juhu Entertainment Hub #1,8,Art Gallery & Museum Walkthrough,13,Juhu,19.09983,72.82042,14,17,4.0
+VEN_026,Borivali (SGNP) Entertainment Hub #2,8,Art Gallery & Museum Walkthrough,19,Borivali (SGNP),19.23015,72.85375,14,17,4.5
+VEN_027,Mulund Entertainment Hub #3,8,Art Gallery & Museum Walkthrough,22,Mulund,19.17683,72.94637,14,17,4.1
+VEN_028,Powai Exercise Hub #1,9,Early Morning Park Walk,20,Powai,19.12048,72.91328,6,8,4.7
+VEN_029,Girgaon Chowpatty Exercise Hub #2,9,Early Morning Park Walk,3,Girgaon Chowpatty,18.95397,72.8153,6,8,4.9
+VEN_030,Andheri West Exercise Hub #3,9,Early Morning Park Walk,14,Andheri West,19.13406,72.83941,6,8,4.0
+VEN_031,Andheri West Exercise Hub #1,10,Sunrise Beach Yoga,14,Andheri West,19.14433,72.82965,6,8,4.2
+VEN_032,Lower Parel Exercise Hub #2,10,Sunrise Beach Yoga,5,Lower Parel,18.99925,72.84304,6,8,4.5
+VEN_033,Vashi (Navi Mumbai) Exercise Hub #3,10,Sunrise Beach Yoga,23,Vashi (Navi Mumbai),19.07651,72.99597,6,8,4.9
+VEN_034,Matunga East Exercise Hub #1,11,Weekend Nature Trail / Trek,7,Matunga East,19.0304,72.85561,6,9,4.2
+VEN_035,Goregaon East Exercise Hub #2,11,Weekend Nature Trail / Trek,16,Goregaon East,19.16703,72.84926,6,9,4.6
+VEN_036,Borivali (SGNP) Exercise Hub #3,11,Weekend Nature Trail / Trek,19,Borivali (SGNP),19.22193,72.85764,6,9,4.5
+VEN_037,Khar Exercise Hub #1,12,Promenade Cycling Session,11,Khar,19.07362,72.8329,6,8,4.8
+VEN_038,Powai Exercise Hub #2,12,Promenade Cycling Session,20,Powai,19.12335,72.90318,6,8,4.5
+VEN_039,Matunga East Exercise Hub #3,12,Promenade Cycling Session,7,Matunga East,19.02268,72.85503,6,8,4.6
+VEN_040,Malad West Exercise Hub #1,13,Laughter Club & Stretching,17,Malad West,19.18707,72.85148,6,8,4.7
+VEN_041,Colaba Exercise Hub #2,13,Laughter Club & Stretching,0,Colaba,18.9036,72.82017,6,8,4.8
+VEN_042,Chembur Exercise Hub #3,13,Laughter Club & Stretching,9,Chembur,19.06007,72.90034,6,8,4.9
+VEN_043,Ghatkopar Religious Hub #1,14,Morning Temple Darshan,21,Ghatkopar,19.091,72.90377,6,9,4.8
+VEN_044,Girgaon Chowpatty Religious Hub #2,14,Morning Temple Darshan,3,Girgaon Chowpatty,18.9586,72.81689,6,9,4.5
+VEN_045,Worli Sea Face Religious Hub #3,14,Morning Temple Darshan,4,Worli Sea Face,19.01305,72.81554,6,9,4.4
+VEN_046,Colaba Religious Hub #1,15,Evening Aarti & Bhajan,0,Colaba,18.89488,72.81213,18,20,4.4
+VEN_047,Malad West Religious Hub #2,15,Evening Aarti & Bhajan,17,Malad West,19.1849,72.84449,18,20,4.7
+VEN_048,Worli Sea Face Religious Hub #3,15,Evening Aarti & Bhajan,4,Worli Sea Face,19.01009,72.81392,18,20,4.5
+VEN_049,Worli Sea Face Religious Hub #1,16,Meditation & Mindfulness Circle,4,Worli Sea Face,19.0063,72.81136,7,9,4.2
+VEN_050,Juhu Religious Hub #2,16,Meditation & Mindfulness Circle,13,Juhu,19.10464,72.83079,7,9,4.7
+VEN_051,Ghatkopar Religious Hub #3,16,Meditation & Mindfulness Circle,21,Ghatkopar,19.08336,72.90594,7,9,4.3
+VEN_052,Santacruz Religious Hub #1,17,Heritage Shrine / Church Visit,12,Santacruz,19.08247,72.83736,9,12,4.6
+VEN_053,Khar Religious Hub #2,17,Heritage Shrine / Church Visit,11,Khar,19.07182,72.82162,9,12,4.8
+VEN_054,Juhu Religious Hub #3,17,Heritage Shrine / Church Visit,13,Juhu,19.11159,72.83205,9,12,4.2
+VEN_055,Malad West Games Hub #1,18,Board Games & Strategy Cafe,17,Malad West,19.1832,72.84451,17,21,4.1
+VEN_056,Versova Games Hub #2,18,Board Games & Strategy Cafe,15,Versova,19.1333,72.81158,17,21,4.7
+VEN_057,Juhu Games Hub #3,18,Board Games & Strategy Cafe,13,Juhu,19.1084,72.81851,17,21,4.8
+VEN_058,Dadar West Games Hub #1,19,Carrom & Chess Club,6,Dadar West,19.01333,72.85396,15,18,4.5
+VEN_059,Goregaon East Games Hub #2,19,Carrom & Chess Club,16,Goregaon East,19.16259,72.85757,15,18,4.9
+VEN_060,Bandra West Games Hub #3,19,Carrom & Chess Club,10,Bandra West,19.06102,72.82226,15,18,4.7
+VEN_061,Sion Games Hub #1,20,Badminton Doubles Court,8,Sion,19.04594,72.86283,18,21,4.5
+VEN_062,Dadar West Games Hub #2,20,Badminton Doubles Court,6,Dadar West,19.01598,72.84878,18,21,4.2
+VEN_063,Santacruz Games Hub #3,20,Badminton Doubles Court,12,Santacruz,19.0862,72.83883,18,21,4.7
+VEN_064,Chembur Games Hub #1,21,Pub Quiz / Trivia Night,9,Chembur,19.05691,72.90213,19,22,4.6
+VEN_065,Goregaon East Games Hub #2,21,Pub Quiz / Trivia Night,16,Goregaon East,19.1608,72.85071,19,22,4.0
+VEN_066,Sion Games Hub #3,21,Pub Quiz / Trivia Night,8,Sion,19.05517,72.8662,19,22,4.0
+VEN_067,Lower Parel Workshops Hub #1,22,Pottery & Clay Workshop,5,Lower Parel,19.00718,72.84318,14,17,4.0
+VEN_068,Versova Workshops Hub #2,22,Pottery & Clay Workshop,15,Versova,19.13607,72.81581,14,17,4.6
+VEN_069,Matunga East Workshops Hub #3,22,Pottery & Clay Workshop,7,Matunga East,19.02675,72.84835,14,17,4.5
+VEN_070,Borivali (SGNP) Workshops Hub #1,23,Silent Library Reading Hour,19,Borivali (SGNP),19.22887,72.86154,10,13,4.9
+VEN_071,Santacruz Workshops Hub #2,23,Silent Library Reading Hour,12,Santacruz,19.0819,72.83765,10,13,4.1
+VEN_072,Marine Drive Workshops Hub #3,23,Silent Library Reading Hour,2,Marine Drive,18.94661,72.81986,10,13,4.9
+VEN_073,Santacruz Workshops Hub #1,24,Book Club Discussion,12,Santacruz,19.08249,72.83193,15,18,4.1
+VEN_074,Goregaon East Workshops Hub #2,24,Book Club Discussion,16,Goregaon East,19.16301,72.84745,15,18,4.6
+VEN_075,Dadar West Workshops Hub #3,24,Book Club Discussion,6,Dadar West,19.0142,72.85348,15,18,4.7
+VEN_076,Bandra West Workshops Hub #1,25,Photography Walk & Critique,10,Bandra West,19.05594,72.83001,7,10,4.9
+VEN_077,Colaba Workshops Hub #2,25,Photography Walk & Critique,0,Colaba,18.90469,72.81942,7,10,4.3
+VEN_078,Fort / Kala Ghoda Workshops Hub #3,25,Photography Walk & Critique,1,Fort / Kala Ghoda,18.93334,72.83626,7,10,4.1
+VEN_079,Powai Travel Hub #1,26,Heritage Architecture Walk,20,Powai,19.11882,72.90508,7,10,4.3
+VEN_080,Sion Travel Hub #2,26,Heritage Architecture Walk,8,Sion,19.03863,72.87107,7,10,4.5
+VEN_081,Marine Drive Travel Hub #3,26,Heritage Architecture Walk,2,Marine Drive,18.94016,72.82615,7,10,4.8
+VEN_082,Bandra West Travel Hub #1,27,Ferry Ride & Coastal Exploration,10,Bandra West,19.06384,72.82728,15,18,4.4
+VEN_083,Fort / Kala Ghoda Travel Hub #2,27,Ferry Ride & Coastal Exploration,1,Fort / Kala Ghoda,18.93225,72.83586,15,18,4.2
+VEN_084,Andheri West Travel Hub #3,27,Ferry Ride & Coastal Exploration,14,Andheri West,19.14331,72.82772,15,18,4.6
+VEN_085,Dadar West Travel Hub #1,28,Day-Trip Outstation Carpool,6,Dadar West,19.01266,72.84578,6,9,4.6
+VEN_086,Kandivali Travel Hub #2,28,Day-Trip Outstation Carpool,18,Kandivali,19.20534,72.83783,6,9,4.6
+VEN_087,Andheri West Travel Hub #3,28,Day-Trip Outstation Carpool,14,Andheri West,19.13483,72.82196,6,9,4.0
+VEN_088,Khar Social Hub #1,29,Evening Chai & Current Affairs,11,Khar,19.07188,72.84169,16,19,4.3
+VEN_089,Matunga East Social Hub #2,29,Evening Chai & Current Affairs,7,Matunga East,19.02876,72.85774,16,19,4.0
+VEN_090,Powai Social Hub #3,29,Evening Chai & Current Affairs,20,Powai,19.11989,72.90759,16,19,4.4
+VEN_091,Andheri West Social Hub #1,30,Language Exchange Meetup,14,Andheri West,19.14013,72.83118,17,20,4.4
+VEN_092,Borivali (SGNP) Social Hub #2,30,Language Exchange Meetup,19,Borivali (SGNP),19.22755,72.85352,17,20,4.1
+VEN_093,Chembur Social Hub #3,30,Language Exchange Meetup,9,Chembur,19.0512,72.90176,17,20,4.8
+VEN_094,Worli Sea Face Social Hub #1,31,Pet-Friendly Park Hangout,4,Worli Sea Face,19.00834,72.81686,16,19,4.7
+VEN_095,Vashi (Navi Mumbai) Social Hub #2,31,Pet-Friendly Park Hangout,23,Vashi (Navi Mumbai),19.07886,73.00193,16,19,4.4
+VEN_096,Santacruz Social Hub #3,31,Pet-Friendly Park Hangout,12,Santacruz,19.08943,72.83631,16,19,4.1
