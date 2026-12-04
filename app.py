@@ -8,14 +8,14 @@ st.set_page_config(page_title="NOLO – No More Solo", page_icon="🤝", layout=
 
 @st.cache_resource
 def load_assets():
-    users = pd.read_csv("nolo_data/nolo_users.csv")
-    venues = pd.read_csv("nolo_data/nolo_venues.csv")
-    matcher = joblib.load("nolo_models/matcher_logreg.pkl")
-    tribes = joblib.load("nolo_models/tribes_kmeans.pkl")
-    demand = joblib.load("nolo_models/demand_ridge.pkl")
-    safety = joblib.load("nolo_models/safety_layer.pkl")
+    users = pd.read_csv("nolo_users.csv")
+    venues = pd.read_csv("nolo_venues.csv")
+    matcher = joblib.load("matcher_logreg.pkl")
+    tribes = joblib.load("tribes_kmeans.pkl")
+    demand = joblib.load("demand_ridge.pkl")
+    safety = joblib.load("safety_layer.pkl")
     return users, venues, matcher, tribes, demand, safety
-
+    
 df_users, df_venues, clf_matcher, tribes_bundle, demand_bundle, safety_bundle = load_assets()
 
 def haversine_km(lat1, lon1, lat2, lon2):
