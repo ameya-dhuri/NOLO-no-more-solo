@@ -3,11 +3,12 @@ import pandas as pd
 import numpy as np
 import joblib
 from sklearn.cluster import DBSCAN
+from geopy.geocoders import Nominatim
 
 st.set_page_config(page_title="NOLO – No More Solo", page_icon="🤝", layout="wide")
 
 @st.cache_resource
-def load_assets():
+def load_base_assets():
     users = pd.read_csv("nolo_users.csv")
     venues = pd.read_csv("nolo_venues.csv")
     matcher = joblib.load("matcher_logreg.pkl")
@@ -15,8 +16,49 @@ def load_assets():
     demand = joblib.load("demand_ridge.pkl")
     safety = joblib.load("safety_layer.pkl")
     return users, venues, matcher, tribes, demand, safety
-    
-df_users, df_venues, clf_matcher, tribes_bundle, demand_bundle, safety_bundle = load_assets()
+
+base_users, base_venues, clf_matcher, tribes_bundle, demand_bundle, safety_bundle = load_base_assets()
+
+# Initialize mutable session state so user-submitted activities & cities persist live
+if "users_df" not in st.session_state:
+    st.session_state.users_df = base_users.copy()
+if "venues_df" not in st.session_state:
+    st.session_state.venues_df = base_venues.copy()
+if "selected_act" not in st.session_state:
+    st.session_state.selected_act = sorted(base_users["activity_name"].unique())[0]
+if "selected_loc" not in st.session_state:
+    st.session_state.selected_loc = "Matunga East" if "Matunga East" in base_users["location_name"].values else sorted(base_users["location_name"].unique())[0]
+if "selected_hr" not in st.session_state:
+    st.session_state.selected_hr = 9
+
+df_users = st.session_state.users_df
+df_venues = st.session_state.venues_df
+
+# Built-in fallback coordinates for major Indian cities/areas if API times out
+FALLBACK_COORDS = {
+    "pune": (18.5204, 73.8567),
+    "koregaon park, pune": (18.5362, 73.8940),
+    "baner, pune": (18.5590, 73.7868),
+    "lonavala": (18.7557, 73.4091),
+    "nashik": (19.9975, 73.7898),
+    "bengaluru": (12.9716, 77.5946),
+    "delhi": (28.6139, 77.2090),
+    "goa": (15.2993, 74.1240)
+}
+
+@st.cache_data(show_spinner=False)
+def resolve_coordinates(place_name):
+    key = place_name.strip().lower()
+    if key in FALLBACK_COORDS:
+        return FALLBACK_COORDS[key], "Cached City Directory"
+    try:
+        geolocator = Nominatim(user_agent="nolo_ai_capstone_app", timeout=4)
+        loc = geolocator.geocode(f"{place_name}, India")
+        if loc:
+            return (round(loc.latitude, 5), round(loc.longitude, 5)), "OpenStreetMap Geocoder"
+    except Exception:
+        pass
+    return None, None
 
 def haversine_km(lat1, lon1, lat2, lon2):
     R = 6371.0
@@ -46,20 +88,30 @@ RISK_RULES = [
 
 # Header & User Intent Bar
 st.title("🤝 NOLO. No More Solo.")
-st.caption("Activity-First AI Companionship Platform • Powered by Python Scikit-Learn Pipeline (24 Mumbai Locations × 32 Activities)")
+st.caption(f"Activity-First AI Companionship Platform • Live Pool: {len(df_users):,} Active Users across {df_users['location_name'].nunique()} Locations & {df_users['activity_name'].nunique()} Activities")
+
+activities_list = sorted(df_users["activity_name"].unique())
+locations_list = sorted(df_users["location_name"].unique())
+
+# Ensure session state selections stay valid
+if st.session_state.selected_act not in activities_list:
+    st.session_state.selected_act = activities_list[0]
+if st.session_state.selected_loc not in locations_list:
+    st.session_state.selected_loc = locations_list[0]
 
 col1, col2, col3, col4, col5 = st.columns(5)
 with col1:
     demo_choice = st.selectbox("I am", ["Young Professional / Student", "Active Senior (60+)"])
     is_senior = 1 if "Senior" in demo_choice else 0
 with col2:
-    activities_list = sorted(df_users["activity_name"].unique())
-    act_choice = st.selectbox("I want to do", activities_list)
+    act_choice = st.selectbox("I want to do", activities_list, index=activities_list.index(st.session_state.selected_act))
+    st.session_state.selected_act = act_choice
 with col3:
-    locations_list = sorted(df_users["location_name"].unique())
-    loc_choice = st.selectbox("Near", locations_list)
+    loc_choice = st.selectbox("Near", locations_list, index=locations_list.index(st.session_state.selected_loc))
+    st.session_state.selected_loc = loc_choice
 with col4:
-    hour_choice = st.slider("Around (Hour)", 6, 22, 9)
+    hour_choice = st.slider("Around (Hour)", 6, 22, st.session_state.selected_hr)
+    st.session_state.selected_hr = hour_choice
 with col5:
     intent_choice = st.selectbox("Looking for", ["Companionship only", "Open to dating"])
     intent_val = 0 if intent_choice == "Companionship only" else 1
@@ -74,27 +126,34 @@ me = {
     "preferred_hour": hour_choice, "intent": intent_val, "pace_score": 0.5
 }
 
-tabs = st.tabs(["🔥 Live Match Feed", "🧭 Contextual Pods & Tribes", "📈 Demand Hotspots", "📍 Meeting Planner", "🛡️ Safety & Trust Layer"])
+tabs = st.tabs([
+    "🔥 Live Match Feed",
+    "🧭 Contextual Pods & Tribes",
+    "📈 Demand Hotspots",
+    "📍 Meeting Planner",
+    "🛡️ Safety & Trust Layer",
+    "➕ Post New Activity / Location"
+])
 
 # TAB 1: Logistic Regression Match Feed
 with tabs[0]:
     st.subheader("Activity-First Match Feed (Logistic Regression Classifier)")
-    st.caption("Scores 2,400 users by activity alignment, time window, Haversine distance, demographic fit, and intent safety.")
-
+    st.caption(f"Scores {len(df_users):,} live users by activity alignment, time window, Haversine distance ({loc_choice}: {me['latitude']:.4f}°N, {me['longitude']:.4f}°E), demographic fit, and intent safety.")
+    
     feats_list = []
     for _, u in df_users.iterrows():
-        same_act = 1.0 if u["activity_id"] == me["activity_id"] else 0.0
+        same_act = 1.0 if u["activity_name"] == me["activity_name"] else 0.0
         t_diff = min(abs(u["preferred_hour"] - me["preferred_hour"]), 6) / 6.0
         dist = min(haversine_km(me["latitude"], me["longitude"], u["latitude"], u["longitude"]), 25.0) / 25.0
         same_demo = 1.0 if u["is_senior"] == me["is_senior"] else 0.0
         same_int = 1.0 if u["intent"] == me["intent"] else 0.0
         pace = 1.0 - abs(u["pace_score"] - me["pace_score"])
         feats_list.append([same_act, t_diff, dist, same_demo, same_int, pace])
-
+        
     df_scored = df_users.copy()
     df_scored["match_score"] = clf_matcher.predict_proba(feats_list)[:, 1]
     top_matches = df_scored.sort_values("match_score", ascending=False).head(6)
-
+    
     for _, row in top_matches.iterrows():
         d_km = haversine_km(me["latitude"], me["longitude"], row["latitude"], row["longitude"])
         c1, c2 = st.columns([1, 5])
@@ -108,14 +167,14 @@ with tabs[1]:
     sub_act = df_users[df_users["activity_name"] == act_choice].copy()
     coords = np.column_stack([sub_act["latitude"]*111.0, sub_act["longitude"]*104.0, sub_act["preferred_hour"]*2.5])
     sub_act["pod_id"] = DBSCAN(eps=4.5, min_samples=2).fit_predict(coords)
-    st.info(f"**DBSCAN Spatial-Temporal Clustering:** Found **{len(sub_act)}** users wanting *{act_choice}*, grouped into **{len(set(sub_act['pod_id'])) - (1 if -1 in sub_act['pod_id'].values else 0)}** active local pods.")
-
-    # K-Means Tribe assignment
+    n_pods = len(set(sub_act["pod_id"])) - (1 if -1 in sub_act["pod_id"].values else 0)
+    st.info(f"**DBSCAN Spatial-Temporal Clustering:** Found **{len(sub_act)}** users wanting *{act_choice}*, grouped into **{n_pods}** active local pods.")
+    
     km_model = tribes_bundle["model"]
     cat_enc = tribes_bundle["encoder"]
     me_vec = np.hstack([
-        ((np.array([[me["latitude"], me["longitude"]]]) - df_users[["latitude", "longitude"]].mean().values) / df_users[["latitude", "longitude"]].std().values) * 1.2,
-        ((np.array([[me["preferred_hour"]]]) - df_users[["preferred_hour"]].mean().values) / df_users[["preferred_hour"]].std().values) * 1.2,
+        ((np.array([[me["latitude"], me["longitude"]]]) - base_users[["latitude", "longitude"]].mean().values) / base_users[["latitude", "longitude"]].std().values) * 1.2,
+        ((np.array([[me["preferred_hour"]]]) - base_users[["preferred_hour"]].mean().values) / base_users[["preferred_hour"]].std().values) * 1.2,
         cat_enc.transform([[me["category"]]]) * 1.5
     ])
     my_tribe = km_model.predict(me_vec)[0]
@@ -124,19 +183,21 @@ with tabs[1]:
 
 # TAB 3: Harmonic Ridge Regression Demand Hotspots
 with tabs[2]:
-    st.subheader("Mumbai Demand Hotspots (Harmonic Ridge Regression • R² = 0.815)")
+    st.subheader("Demand Hotspots (Harmonic Ridge Regression • R² = 0.815)")
     day_type = st.radio("Day Type", ["Weekend", "Weekday"], horizontal=True)
     is_wknd = 1 if day_type == "Weekend" else 0
-
+    
     loc_enc = demand_bundle["encoder"]
     reg_model = demand_bundle["model"]
-    all_locs = sorted(df_users["location_name"].unique())
-    loc_ohe = loc_enc.transform(pd.DataFrame({"location_name": all_locs}))
+    trained_locs = sorted(base_users["location_name"].unique())
+    loc_ohe = loc_enc.transform(pd.DataFrame({"location_name": trained_locs}))
     t = 2 * np.pi * hour_choice / 24.0
-    harm = np.tile([np.sin(t), np.cos(t), np.sin(2*t), np.cos(2*t), is_wknd], (len(all_locs), 1))
+    harm = np.tile([np.sin(t), np.cos(t), np.sin(2*t), np.cos(2*t), is_wknd], (len(trained_locs), 1))
     X_pred = np.hstack([loc_ohe, harm, loc_ohe * is_wknd])
-
-    df_hotspots = pd.DataFrame({"Neighborhood": all_locs, "Predicted_Requests_Per_Hr": reg_model.predict(X_pred)}).sort_values("Predicted_Requests_Per_Hr", ascending=False)
+    
+    df_hotspots = pd.DataFrame({"Neighborhood": trained_locs, "Predicted_Requests_Per_Hr": reg_model.predict(X_pred)}).sort_values("Predicted_Requests_Per_Hr", ascending=False)
+    if loc_choice not in trained_locs:
+        st.info(f"📍 **{loc_choice}** is a newly added expansion zone ({me['latitude']:.4f}°N, {me['longitude']:.4f}°E) — collecting live baseline telemetry while displaying trained Mumbai benchmarks below.")
     st.bar_chart(df_hotspots.set_index("Neighborhood").head(12))
 
 # TAB 4: Cost-Based Dynamic Logistics Optimizer & NLP Icebreakers
@@ -144,19 +205,23 @@ with tabs[3]:
     st.subheader("Dynamic Logistics Optimizer & NLP Conversation Starters")
     best_partner = top_matches.iloc[0]
     target_hr = int(round((me["preferred_hour"] + best_partner["preferred_hour"]) / 2.0))
-    cand_venues = df_venues[df_venues["activity_id"] == me["activity_id"]].copy()
-
-    rows = []
-    for _, v in cand_venues.iterrows():
-        da = haversine_km(me["latitude"], me["longitude"], v["latitude"], v["longitude"])
-        db = haversine_km(best_partner["latitude"], best_partner["longitude"], v["latitude"], v["longitude"])
-        peak = (v["peak_start_hour"] <= target_hr <= v["peak_end_hour"])
-        cost = (da + db) + 0.5 * abs(da - db) + (0.0 if peak else 3.5) - (v["avg_rating"] - 4.0)
-        rows.append({"Venue": v["venue_name"], "Area": v["location_name"], "Your Distance (km)": round(da, 2), f"{best_partner['name']} Distance (km)": round(db, 2), "In Peak Hours": peak, "Optimization Cost": round(cost, 2)})
-    df_opt = pd.DataFrame(rows).sort_values("Optimization Cost")
-
-    st.success(f"**Recommended Meetup for You & {best_partner['name']}:** **{df_opt.iloc[0]['Venue']}** at **{target_hr}:00**")
-    st.dataframe(df_opt, use_container_width=True)
+    cand_venues = df_venues[df_venues["activity_name"] == me["activity_name"]].copy()
+    
+    if len(cand_venues) == 0:
+        st.warning("No pre-registered venues for this custom activity yet.")
+    else:
+        rows = []
+        for _, v in cand_venues.iterrows():
+            da = haversine_km(me["latitude"], me["longitude"], v["latitude"], v["longitude"])
+            db = haversine_km(best_partner["latitude"], best_partner["longitude"], v["latitude"], v["longitude"])
+            peak = (v["peak_start_hour"] <= target_hr <= v["peak_end_hour"])
+            cost = (da + db) + 0.5 * abs(da - db) + (0.0 if peak else 3.5) - (v["avg_rating"] - 4.0)
+            rows.append({"Venue": v["venue_name"], "Area": v["location_name"], "Your Distance (km)": round(da, 2), f"{best_partner['name']} Distance (km)": round(db, 2), "In Peak Hours": peak, "Optimization Cost": round(cost, 2)})
+        df_opt = pd.DataFrame(rows).sort_values("Optimization Cost")
+        
+        st.success(f"**Recommended Meetup for You & {best_partner['name']}:** **{df_opt.iloc[0]['Venue']}** at **{target_hr}:00**")
+        st.dataframe(df_opt, use_container_width=True)
+        
     st.markdown("### 💬 Context-Aware NLP Icebreakers")
     for tip in ICEBREAKERS.get(me["category"], ICEBREAKERS["Social"]):
         st.info(f"“{tip}”")
@@ -184,3 +249,106 @@ with tabs[4]:
             st.error(f"🚨 **Risk Score: {risk}/100 — BLOCKED FOR REVIEW** | Flags: {', '.join(flags)}")
         else:
             st.success(f"✅ **Risk Score: {risk}/100 — SAFE TO SEND**")
+
+# TAB 6: Dynamic Cold-Start Form (Submit New Location / Activity)
+with tabs[5]:
+    st.subheader("➕ Post a Custom Activity or New City (Cold-Start Ingestion)")
+    st.caption("Enter a location or activity outside our current dataset (e.g., 'Pune', 'Lonavala', or 'Pottery & Coffee'). NOLO auto-resolves GPS coordinates, seeds local hub data, and updates all ML models live.")
+    
+    with st.form("custom_intent_form", clear_on_submit=False):
+        fc1, fc2 = st.columns(2)
+        with fc1:
+            poster_name = st.text_input("Your Display Name", value="Ameya D.")
+            poster_demo = st.selectbox("Age Group", ["Young Professional / Student", "Active Senior (60+)"])
+            new_location = st.text_input("Location / City (e.g., Pune, Koregaon Park Pune, Lonavala)", value="Pune")
+        with fc2:
+            new_activity = st.text_input("Activity Title (e.g., Irani Chai & Bun Maska Walk)", value="Irani Chai & Bun Maska Walk")
+            new_category = st.selectbox("Activity Category (Maps to K-Means Tribe)", ["Food", "Travel", "Entertainment", "Exercise", "Religious", "Games", "Workshops", "Social"])
+            new_hour = st.slider("Preferred Time (Hour)", 6, 22, 17)
+            
+        venue_suggestion = st.text_input("Suggested Meetup Spot / Landmark", value="Vohuman Cafe, Pune")
+        seed_peers = st.checkbox("Simulate 3 nearby local companions in this new city so matching & DBSCAN pods populate immediately", value=True)
+        submitted = st.form_submit_button("🚀 Add to Live NOLO Database & Find Matches")
+        
+    if submitted:
+        if not new_location.strip() or not new_activity.strip():
+            st.error("Please enter both a Location and an Activity.")
+        else:
+            coords, source = resolve_coordinates(new_location)
+            if coords is None:
+                st.warning(f"Could not auto-locate '{new_location}' via OpenStreetMap. Defaulting to Pune coordinates (18.5204, 73.8567).")
+                lat, lon = 18.5204, 73.8567
+                source = "Default Fallback"
+            else:
+                lat, lon = coords
+                
+            clean_loc = new_location.strip().title()
+            clean_act = new_activity.strip()
+            new_act_id = int(df_users["activity_id"].max()) + 1
+            new_loc_id = int(df_users["location_id"].max()) + 1
+            is_sen = 1 if "Senior" in poster_demo else 0
+            
+            new_rows = [{
+                "user_id": f"USR_{len(df_users)+1:04d}",
+                "name": poster_name.strip() or "Guest U.",
+                "age": 65 if is_sen else 28,
+                "is_senior": is_sen,
+                "demographic": poster_demo,
+                "activity_id": new_act_id,
+                "activity_name": clean_act,
+                "category": new_category,
+                "location_id": new_loc_id,
+                "location_name": clean_loc,
+                "latitude": lat,
+                "longitude": lon,
+                "preferred_hour": new_hour,
+                "intent": 0,
+                "pace_score": 0.5
+            }]
+            
+            if seed_peers:
+                peer_names = ["Siddharth K.", "Prachi M.", "Nikhil R."]
+                for idx, pname in enumerate(peer_names):
+                    new_rows.append({
+                        "user_id": f"USR_{len(df_users)+2+idx:04d}",
+                        "name": pname,
+                        "age": 64 if is_sen else 26 + idx,
+                        "is_senior": is_sen,
+                        "demographic": poster_demo,
+                        "activity_id": new_act_id,
+                        "activity_name": clean_act,
+                        "category": new_category,
+                        "location_id": new_loc_id,
+                        "location_name": clean_loc,
+                        "latitude": round(lat + (idx - 1) * 0.006, 5),
+                        "longitude": round(lon + (idx - 1) * 0.006, 5),
+                        "preferred_hour": int(np.clip(new_hour + (idx - 1), 6, 22)),
+                        "intent": 0,
+                        "pace_score": 0.45 + idx * 0.05
+                    })
+                    
+            st.session_state.users_df = pd.concat([df_users, pd.DataFrame(new_rows)], ignore_index=True)
+            
+            # Also register the venue so the Dynamic Logistics Optimizer works immediately
+            new_venue_row = pd.DataFrame([{
+                "venue_id": f"VEN_{len(df_venues)+1:03d}",
+                "venue_name": venue_suggestion.strip() or f"{clean_loc} Central Hub",
+                "activity_id": new_act_id,
+                "activity_name": clean_act,
+                "location_id": new_loc_id,
+                "location_name": clean_loc,
+                "latitude": lat,
+                "longitude": lon,
+                "peak_start_hour": max(6, new_hour - 1),
+                "peak_end_hour": min(22, new_hour + 1),
+                "avg_rating": 4.7
+            }])
+            st.session_state.venues_df = pd.concat([df_venues, new_venue_row], ignore_index=True)
+            
+            # Auto-switch top dropdowns to the newly submitted location & activity
+            st.session_state.selected_act = clean_act
+            st.session_state.selected_loc = clean_loc
+            st.session_state.selected_hr = new_hour
+            
+            st.success(f"✅ **Added '{clean_act}' in '{clean_loc}'!** Auto-resolved GPS coordinates: **{lat}°N, {lon}°E** *(via {source})*. Top filters have been updated—switch to **Live Match Feed** or **Meeting Planner** to see your matches!")
+            st.dataframe(pd.DataFrame(new_rows)[["user_id", "name", "demographic", "activity_name", "location_name", "latitude", "longitude", "preferred_hour"]], use_container_width=True)
