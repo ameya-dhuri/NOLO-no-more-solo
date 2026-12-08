@@ -349,31 +349,18 @@ else:
             combined_pod_df["longitude"] * 104.0,
             combined_pod_df["preferred_hour"] * 2.5
         ])
-        combined_pod_df["raw_pod"] = DBSCAN(eps=4.5, min_samples=2).fit_predict(coords)
+        # Tighter eps=2.8 forms genuine 4-8 person hyper-local micro-pods instead of one giant cluster
+        combined_pod_df["raw_pod"] = DBSCAN(eps=2.8, min_samples=2).fit_predict(coords)
         
         my_pod_num = int(combined_pod_df.iloc[0]["raw_pod"])
         peers_df = combined_pod_df.iloc[1:].copy()
         
-        pod_labels = {}
-        for pid in sorted(peers_df["raw_pod"].unique()):
-            if pid == -1:
-                pod_labels[pid] = "⚪ Solo / Forming (No nearby pod yet)"
-            elif pid == my_pod_num:
-                pod_labels[pid] = f"🟢 YOUR Local Pod ({loc_choice} • ~{hour_choice}:00)"
-            else:
-                pod_members = peers_df[peers_df["raw_pod"] == pid]
-                dom_area = pod_members["location_name"].mode()[0]
-                avg_hr = int(round(pod_members["preferred_hour"].mean()))
-                pod_labels[pid] = f"🔵 Pod #{pid + 1} ({dom_area} • ~{avg_hr}:00)"
-                
-        peers_df["Pod Status"] = peers_df["raw_pod"].map(pod_labels)
-        peers_df["is_my_pod"] = (peers_df["raw_pod"] == my_pod_num) & (my_pod_num != -1)
-        peers_df = peers_df.sort_values(by=["is_my_pod", "match_score"], ascending=[False, False])
+        valid_pods = sorted([p for p in peers_df["raw_pod"].unique() if p != -1])
+        my_pod_peers = peers_df[(peers_df["raw_pod"] == my_pod_num) & (my_pod_num != -1)].sort_values("match_score", ascending=False)
         
-        valid_pods = [p for p in peers_df["raw_pod"].unique() if p != -1]
         st.info(
-            f"**DBSCAN Spatial-Temporal Clustering:** Found **{len(peers_df)}** members wanting *{act_choice}*, grouped into **{len(valid_pods)}** local pods. "
-            f"**{int(peers_df['is_my_pod'].sum())} top matches** are right inside **your local {loc_choice} (~{hour_choice}:00) pod**!"
+            f"**DBSCAN Spatial-Temporal Clustering:** Found **{len(peers_df)}** members wanting *{act_choice}*, "
+            f"grouped into **{len(valid_pods)}** hyper-local micro-pods (**{len(my_pod_peers)} members** in your immediate {loc_choice} ~{hour_choice}:00 pod)."
         )
         
         km_model = tribes_bundle["model"]
@@ -386,10 +373,38 @@ else:
         my_tribe = km_model.predict(me_vec)[0]
         st.success(f"**K-Means Interest Tribe Assignment:** You belong to **Tribe #{my_tribe} ({loc_choice} {active_query['category']} Crew)**.")
         
-        display_pods = peers_df[["name", "age", "cohort", "location_name", "preferred_hour", "match_score", "Pod Status"]].head(15).copy()
-        display_pods["match_score"] = (display_pods["match_score"] * 100).round(0).astype(int).astype(str) + "%"
-        display_pods.columns = ["Name", "Age", "Life Stage", "Neighborhood", "Preferred Hour", "Match %", "Spatial-Temporal Pod"]
-        st.dataframe(display_pods, use_container_width=True, hide_index=True)
+        # Section 1: Your Immediate Micro-Pod (No redundant pod-name column!)
+        st.markdown(f"#### 🟢 Your Active Micro-Pod ({loc_choice} • ~{hour_choice}:00)")
+        if len(my_pod_peers) == 0:
+            st.warning("No dense group pod within ~2.5 km right now—check nearby pods below or connect 1-on-1 from your Match Feed.")
+        else:
+            df_my_pod = my_pod_peers[["name", "age", "cohort", "location_name", "distance_km", "preferred_hour", "match_score"]].head(8).copy()
+            df_my_pod["distance_km"] = df_my_pod["distance_km"].round(1).astype(str) + " km"
+            df_my_pod["preferred_hour"] = df_my_pod["preferred_hour"].astype(int).astype(str) + ":00"
+            df_my_pod["match_score"] = (df_my_pod["match_score"] * 100).round(0).astype(int).astype(str) + "%"
+            df_my_pod.columns = ["Name", "Age", "Life Stage", "Neighborhood", "Distance", "Time", "Match %"]
+            st.dataframe(df_my_pod, use_container_width=True, hide_index=True)
+
+        # Section 2: Other Active Pods Across Mumbai (Shows how DBSCAN separates neighborhoods/times)
+        other_pods = [p for p in valid_pods if p != my_pod_num]
+        if other_pods:
+            with st.expander(f"🔵 Explore {len(other_pods)} Other Active Mumbai Pods for '{act_choice}'"):
+                pod_summaries = []
+                for idx, pid in enumerate(other_pods, start=1):
+                    grp = peers_df[peers_df["raw_pod"] == pid]
+                    dom_area = grp["location_name"].mode()[0]
+                    avg_hr = int(round(grp["preferred_hour"].mean()))
+                    avg_dist = round(grp["distance_km"].mean(), 1)
+                    sample_names = ", ".join(grp.sort_values("match_score", ascending=False)["name"].head(3).tolist())
+                    pod_summaries.append({
+                        "Pod": f"Pod #{idx}",
+                        "Primary Hub": dom_area,
+                        "Peak Window": f"~{avg_hr}:00",
+                        "Members": len(grp),
+                        "Avg Distance from You": f"{avg_dist} km",
+                        "Top Members": sample_names
+                    })
+                st.dataframe(pd.DataFrame(pod_summaries), use_container_width=True, hide_index=True)
 
     # TAB 3: Demand Hotspots
     with tabs[2]:
