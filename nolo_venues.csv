@@ -1,97 +1,321 @@
 venue_id,venue_name,activity_id,activity_name,location_id,location_name,latitude,longitude,peak_start_hour,peak_end_hour,avg_rating
-VEN_001,Borivali (SGNP) Food Hub #1,0,South Indian Breakfast (Dosa/Idli),19,Borivali (SGNP),19.22936,72.85696,8,11,4.6
-VEN_002,Mulund Food Hub #2,0,South Indian Breakfast (Dosa/Idli),22,Mulund,19.17585,72.93912,8,11,4.6
-VEN_003,Kandivali Food Hub #3,0,South Indian Breakfast (Dosa/Idli),18,Kandivali,19.19753,72.83823,8,11,4.7
-VEN_004,Kandivali Food Hub #1,1,Specialty Filter Coffee / Cafe Hop,18,Kandivali,19.20562,72.84356,16,19,4.3
-VEN_005,Santacruz Food Hub #2,1,Specialty Filter Coffee / Cafe Hop,12,Santacruz,19.07922,72.84062,16,19,4.5
-VEN_006,Ghatkopar Food Hub #3,1,Specialty Filter Coffee / Cafe Hop,21,Ghatkopar,19.09547,72.90649,16,19,4.5
-VEN_007,Borivali (SGNP) Food Hub #1,2,Street Food & Chaat Walk,19,Borivali (SGNP),19.22364,72.85507,18,21,4.6
-VEN_008,Vashi (Navi Mumbai) Food Hub #2,2,Street Food & Chaat Walk,23,Vashi (Navi Mumbai),19.07716,73.00086,18,21,4.9
-VEN_009,Ghatkopar Food Hub #3,2,Street Food & Chaat Walk,21,Ghatkopar,19.08363,72.91422,18,21,4.4
-VEN_010,Goregaon East Food Hub #1,3,Regional Thali Lunch,16,Goregaon East,19.16184,72.84564,12,14,4.5
-VEN_011,Chembur Food Hub #2,3,Regional Thali Lunch,9,Chembur,19.05663,72.8914,12,14,4.3
-VEN_012,Worli Sea Face Food Hub #3,3,Regional Thali Lunch,4,Worli Sea Face,19.00878,72.82807,12,14,4.3
-VEN_013,Kandivali Food Hub #1,4,Artisanal Bakery & Tea,18,Kandivali,19.20445,72.83312,16,18,4.3
-VEN_014,Matunga East Food Hub #2,4,Artisanal Bakery & Tea,7,Matunga East,19.02667,72.8551,16,18,4.1
-VEN_015,Worli Sea Face Food Hub #3,4,Artisanal Bakery & Tea,4,Worli Sea Face,19.01024,72.81825,16,18,4.0
-VEN_016,Goregaon East Entertainment Hub #1,5,Opening-Night Movie Screening,16,Goregaon East,19.16214,72.85935,19,22,4.6
-VEN_017,Chembur Entertainment Hub #2,5,Opening-Night Movie Screening,9,Chembur,19.05318,72.90341,19,22,4.9
-VEN_018,Kandivali Entertainment Hub #3,5,Opening-Night Movie Screening,18,Kandivali,19.20199,72.84275,19,22,4.2
-VEN_019,Lower Parel Entertainment Hub #1,6,Stand-up Comedy Open Mic,5,Lower Parel,18.99667,72.83871,19,22,4.2
-VEN_020,Dadar West Entertainment Hub #2,6,Stand-up Comedy Open Mic,6,Dadar West,19.01407,72.84381,19,22,4.7
-VEN_021,Girgaon Chowpatty Entertainment Hub #3,6,Stand-up Comedy Open Mic,3,Girgaon Chowpatty,18.95705,72.81093,19,22,4.7
-VEN_022,Chembur Entertainment Hub #1,7,Live Theatre / Drama Play,9,Chembur,19.04878,72.89793,18,21,4.4
-VEN_023,Worli Sea Face Entertainment Hub #2,7,Live Theatre / Drama Play,4,Worli Sea Face,19.0124,72.81308,18,21,4.5
-VEN_024,Juhu Entertainment Hub #3,7,Live Theatre / Drama Play,13,Juhu,19.10703,72.82636,18,21,4.8
-VEN_025,Juhu Entertainment Hub #1,8,Art Gallery & Museum Walkthrough,13,Juhu,19.09983,72.82042,14,17,4.0
-VEN_026,Borivali (SGNP) Entertainment Hub #2,8,Art Gallery & Museum Walkthrough,19,Borivali (SGNP),19.23015,72.85375,14,17,4.5
-VEN_027,Mulund Entertainment Hub #3,8,Art Gallery & Museum Walkthrough,22,Mulund,19.17683,72.94637,14,17,4.1
-VEN_028,Powai Exercise Hub #1,9,Early Morning Park Walk,20,Powai,19.12048,72.91328,6,8,4.7
-VEN_029,Girgaon Chowpatty Exercise Hub #2,9,Early Morning Park Walk,3,Girgaon Chowpatty,18.95397,72.8153,6,8,4.9
-VEN_030,Andheri West Exercise Hub #3,9,Early Morning Park Walk,14,Andheri West,19.13406,72.83941,6,8,4.0
-VEN_031,Andheri West Exercise Hub #1,10,Sunrise Beach Yoga,14,Andheri West,19.14433,72.82965,6,8,4.2
-VEN_032,Lower Parel Exercise Hub #2,10,Sunrise Beach Yoga,5,Lower Parel,18.99925,72.84304,6,8,4.5
-VEN_033,Vashi (Navi Mumbai) Exercise Hub #3,10,Sunrise Beach Yoga,23,Vashi (Navi Mumbai),19.07651,72.99597,6,8,4.9
-VEN_034,Matunga East Exercise Hub #1,11,Weekend Nature Trail / Trek,7,Matunga East,19.0304,72.85561,6,9,4.2
-VEN_035,Goregaon East Exercise Hub #2,11,Weekend Nature Trail / Trek,16,Goregaon East,19.16703,72.84926,6,9,4.6
-VEN_036,Borivali (SGNP) Exercise Hub #3,11,Weekend Nature Trail / Trek,19,Borivali (SGNP),19.22193,72.85764,6,9,4.5
-VEN_037,Khar Exercise Hub #1,12,Promenade Cycling Session,11,Khar,19.07362,72.8329,6,8,4.8
-VEN_038,Powai Exercise Hub #2,12,Promenade Cycling Session,20,Powai,19.12335,72.90318,6,8,4.5
-VEN_039,Matunga East Exercise Hub #3,12,Promenade Cycling Session,7,Matunga East,19.02268,72.85503,6,8,4.6
-VEN_040,Malad West Exercise Hub #1,13,Laughter Club & Stretching,17,Malad West,19.18707,72.85148,6,8,4.7
-VEN_041,Colaba Exercise Hub #2,13,Laughter Club & Stretching,0,Colaba,18.9036,72.82017,6,8,4.8
-VEN_042,Chembur Exercise Hub #3,13,Laughter Club & Stretching,9,Chembur,19.06007,72.90034,6,8,4.9
-VEN_043,Ghatkopar Religious Hub #1,14,Morning Temple Darshan,21,Ghatkopar,19.091,72.90377,6,9,4.8
-VEN_044,Girgaon Chowpatty Religious Hub #2,14,Morning Temple Darshan,3,Girgaon Chowpatty,18.9586,72.81689,6,9,4.5
-VEN_045,Worli Sea Face Religious Hub #3,14,Morning Temple Darshan,4,Worli Sea Face,19.01305,72.81554,6,9,4.4
-VEN_046,Colaba Religious Hub #1,15,Evening Aarti & Bhajan,0,Colaba,18.89488,72.81213,18,20,4.4
-VEN_047,Malad West Religious Hub #2,15,Evening Aarti & Bhajan,17,Malad West,19.1849,72.84449,18,20,4.7
-VEN_048,Worli Sea Face Religious Hub #3,15,Evening Aarti & Bhajan,4,Worli Sea Face,19.01009,72.81392,18,20,4.5
-VEN_049,Worli Sea Face Religious Hub #1,16,Meditation & Mindfulness Circle,4,Worli Sea Face,19.0063,72.81136,7,9,4.2
-VEN_050,Juhu Religious Hub #2,16,Meditation & Mindfulness Circle,13,Juhu,19.10464,72.83079,7,9,4.7
-VEN_051,Ghatkopar Religious Hub #3,16,Meditation & Mindfulness Circle,21,Ghatkopar,19.08336,72.90594,7,9,4.3
-VEN_052,Santacruz Religious Hub #1,17,Heritage Shrine / Church Visit,12,Santacruz,19.08247,72.83736,9,12,4.6
-VEN_053,Khar Religious Hub #2,17,Heritage Shrine / Church Visit,11,Khar,19.07182,72.82162,9,12,4.8
-VEN_054,Juhu Religious Hub #3,17,Heritage Shrine / Church Visit,13,Juhu,19.11159,72.83205,9,12,4.2
-VEN_055,Malad West Games Hub #1,18,Board Games & Strategy Cafe,17,Malad West,19.1832,72.84451,17,21,4.1
-VEN_056,Versova Games Hub #2,18,Board Games & Strategy Cafe,15,Versova,19.1333,72.81158,17,21,4.7
-VEN_057,Juhu Games Hub #3,18,Board Games & Strategy Cafe,13,Juhu,19.1084,72.81851,17,21,4.8
-VEN_058,Dadar West Games Hub #1,19,Carrom & Chess Club,6,Dadar West,19.01333,72.85396,15,18,4.5
-VEN_059,Goregaon East Games Hub #2,19,Carrom & Chess Club,16,Goregaon East,19.16259,72.85757,15,18,4.9
-VEN_060,Bandra West Games Hub #3,19,Carrom & Chess Club,10,Bandra West,19.06102,72.82226,15,18,4.7
-VEN_061,Sion Games Hub #1,20,Badminton Doubles Court,8,Sion,19.04594,72.86283,18,21,4.5
-VEN_062,Dadar West Games Hub #2,20,Badminton Doubles Court,6,Dadar West,19.01598,72.84878,18,21,4.2
-VEN_063,Santacruz Games Hub #3,20,Badminton Doubles Court,12,Santacruz,19.0862,72.83883,18,21,4.7
-VEN_064,Chembur Games Hub #1,21,Pub Quiz / Trivia Night,9,Chembur,19.05691,72.90213,19,22,4.6
-VEN_065,Goregaon East Games Hub #2,21,Pub Quiz / Trivia Night,16,Goregaon East,19.1608,72.85071,19,22,4.0
-VEN_066,Sion Games Hub #3,21,Pub Quiz / Trivia Night,8,Sion,19.05517,72.8662,19,22,4.0
-VEN_067,Lower Parel Workshops Hub #1,22,Pottery & Clay Workshop,5,Lower Parel,19.00718,72.84318,14,17,4.0
-VEN_068,Versova Workshops Hub #2,22,Pottery & Clay Workshop,15,Versova,19.13607,72.81581,14,17,4.6
-VEN_069,Matunga East Workshops Hub #3,22,Pottery & Clay Workshop,7,Matunga East,19.02675,72.84835,14,17,4.5
-VEN_070,Borivali (SGNP) Workshops Hub #1,23,Silent Library Reading Hour,19,Borivali (SGNP),19.22887,72.86154,10,13,4.9
-VEN_071,Santacruz Workshops Hub #2,23,Silent Library Reading Hour,12,Santacruz,19.0819,72.83765,10,13,4.1
-VEN_072,Marine Drive Workshops Hub #3,23,Silent Library Reading Hour,2,Marine Drive,18.94661,72.81986,10,13,4.9
-VEN_073,Santacruz Workshops Hub #1,24,Book Club Discussion,12,Santacruz,19.08249,72.83193,15,18,4.1
-VEN_074,Goregaon East Workshops Hub #2,24,Book Club Discussion,16,Goregaon East,19.16301,72.84745,15,18,4.6
-VEN_075,Dadar West Workshops Hub #3,24,Book Club Discussion,6,Dadar West,19.0142,72.85348,15,18,4.7
-VEN_076,Bandra West Workshops Hub #1,25,Photography Walk & Critique,10,Bandra West,19.05594,72.83001,7,10,4.9
-VEN_077,Colaba Workshops Hub #2,25,Photography Walk & Critique,0,Colaba,18.90469,72.81942,7,10,4.3
-VEN_078,Fort / Kala Ghoda Workshops Hub #3,25,Photography Walk & Critique,1,Fort / Kala Ghoda,18.93334,72.83626,7,10,4.1
-VEN_079,Powai Travel Hub #1,26,Heritage Architecture Walk,20,Powai,19.11882,72.90508,7,10,4.3
-VEN_080,Sion Travel Hub #2,26,Heritage Architecture Walk,8,Sion,19.03863,72.87107,7,10,4.5
-VEN_081,Marine Drive Travel Hub #3,26,Heritage Architecture Walk,2,Marine Drive,18.94016,72.82615,7,10,4.8
-VEN_082,Bandra West Travel Hub #1,27,Ferry Ride & Coastal Exploration,10,Bandra West,19.06384,72.82728,15,18,4.4
-VEN_083,Fort / Kala Ghoda Travel Hub #2,27,Ferry Ride & Coastal Exploration,1,Fort / Kala Ghoda,18.93225,72.83586,15,18,4.2
-VEN_084,Andheri West Travel Hub #3,27,Ferry Ride & Coastal Exploration,14,Andheri West,19.14331,72.82772,15,18,4.6
-VEN_085,Dadar West Travel Hub #1,28,Day-Trip Outstation Carpool,6,Dadar West,19.01266,72.84578,6,9,4.6
-VEN_086,Kandivali Travel Hub #2,28,Day-Trip Outstation Carpool,18,Kandivali,19.20534,72.83783,6,9,4.6
-VEN_087,Andheri West Travel Hub #3,28,Day-Trip Outstation Carpool,14,Andheri West,19.13483,72.82196,6,9,4.0
-VEN_088,Khar Social Hub #1,29,Evening Chai & Current Affairs,11,Khar,19.07188,72.84169,16,19,4.3
-VEN_089,Matunga East Social Hub #2,29,Evening Chai & Current Affairs,7,Matunga East,19.02876,72.85774,16,19,4.0
-VEN_090,Powai Social Hub #3,29,Evening Chai & Current Affairs,20,Powai,19.11989,72.90759,16,19,4.4
-VEN_091,Andheri West Social Hub #1,30,Language Exchange Meetup,14,Andheri West,19.14013,72.83118,17,20,4.4
-VEN_092,Borivali (SGNP) Social Hub #2,30,Language Exchange Meetup,19,Borivali (SGNP),19.22755,72.85352,17,20,4.1
-VEN_093,Chembur Social Hub #3,30,Language Exchange Meetup,9,Chembur,19.0512,72.90176,17,20,4.8
-VEN_094,Worli Sea Face Social Hub #1,31,Pet-Friendly Park Hangout,4,Worli Sea Face,19.00834,72.81686,16,19,4.7
-VEN_095,Vashi (Navi Mumbai) Social Hub #2,31,Pet-Friendly Park Hangout,23,Vashi (Navi Mumbai),19.07886,73.00193,16,19,4.4
-VEN_096,Santacruz Social Hub #3,31,Pet-Friendly Park Hangout,12,Santacruz,19.08943,72.83631,16,19,4.1
+VEN_001,Cafe Madras,0,South Indian Breakfast (Dosa/Idli),7,Matunga East,19.0291,72.85591,8,11,4.9
+VEN_002,Ramashray,0,South Indian Breakfast (Dosa/Idli),7,Matunga East,19.02948,72.86006,7,11,4.8
+VEN_003,Arya Bhavan,0,South Indian Breakfast (Dosa/Idli),7,Matunga East,19.02727,72.85567,8,11,4.7
+VEN_004,Dakshinayan,0,South Indian Breakfast (Dosa/Idli),13,Juhu,19.11062,72.8269,8,11,4.7
+VEN_005,Mani's Lunch Home,0,South Indian Breakfast (Dosa/Idli),9,Chembur,19.05016,72.90067,8,11,4.8
+VEN_006,Udipi Shri Krishna Boarding,0,South Indian Breakfast (Dosa/Idli),7,Matunga East,19.0267,72.85509,8,11,4.7
+VEN_007,Banana Leaf,0,South Indian Breakfast (Dosa/Idli),15,Versova,19.13535,72.80897,9,11,4.5
+VEN_008,Anand Bhavan,0,South Indian Breakfast (Dosa/Idli),6,Dadar West,19.01256,72.84645,8,11,4.6
+VEN_009,Status Restaurant,0,South Indian Breakfast (Dosa/Idli),1,Fort / Kala Ghoda,18.92584,72.83399,8,11,4.6
+VEN_010,Tanjore Tiffin Room,0,South Indian Breakfast (Dosa/Idli),10,Bandra West,19.05739,72.82655,9,12,4.6
+VEN_011,Subko Cacao & Craft Coffee,1,Specialty Filter Coffee / Cafe Hop,10,Bandra West,19.06333,72.82951,16,19,4.8
+VEN_012,Boojee Cafe,1,Specialty Filter Coffee / Cafe Hop,10,Bandra West,19.05983,72.82652,16,19,4.7
+VEN_013,Taj Mahal Tea House,1,Specialty Filter Coffee / Cafe Hop,10,Bandra West,19.0583,72.83035,16,19,4.8
+VEN_014,Kala Ghoda Cafe,1,Specialty Filter Coffee / Cafe Hop,1,Fort / Kala Ghoda,18.92549,72.83414,15,19,4.7
+VEN_015,Blue Tokai Coffee Roasters,1,Specialty Filter Coffee / Cafe Hop,5,Lower Parel,18.99611,72.83613,16,19,4.6
+VEN_016,Aromas Cafe,1,Specialty Filter Coffee / Cafe Hop,20,Powai,19.11635,72.91029,16,19,4.5
+VEN_017,Prithvi Cafe,1,Specialty Filter Coffee / Cafe Hop,13,Juhu,19.10663,72.82234,16,20,4.9
+VEN_018,Bombay to Barcelona Library Cafe,1,Specialty Filter Coffee / Cafe Hop,14,Andheri West,19.14009,72.82569,16,19,4.7
+VEN_019,Le15 Cafe,1,Specialty Filter Coffee / Cafe Hop,0,Colaba,18.90809,72.80954,16,19,4.6
+VEN_020,Grandmama's Cafe,1,Specialty Filter Coffee / Cafe Hop,9,Chembur,19.04802,72.89981,16,19,4.5
+VEN_021,Girgaon Chowpatty Beach Stalls,2,Street Food & Chaat Walk,3,Girgaon Chowpatty,18.95662,72.81343,18,21,4.7
+VEN_022,Elco Pani Puri Centre,2,Street Food & Chaat Walk,10,Bandra West,19.05938,72.82932,18,21,4.6
+VEN_023,Juhu Beach Chaat Plaza,2,Street Food & Chaat Walk,13,Juhu,19.10297,72.82319,18,21,4.7
+VEN_024,Ghatkopar Khau Galli,2,Street Food & Chaat Walk,21,Ghatkopar,19.08463,72.91004,19,22,4.8
+VEN_025,Sindhi Camp Chaat Corner,2,Street Food & Chaat Walk,9,Chembur,19.0522,72.89491,18,21,4.6
+VEN_026,Swati Snacks,2,Street Food & Chaat Walk,5,Lower Parel,18.99842,72.8359,18,21,4.8
+VEN_027,Punjab Sweet House,2,Street Food & Chaat Walk,10,Bandra West,19.05797,72.83161,17,20,4.6
+VEN_028,Bademiya Street Grill,2,Street Food & Chaat Walk,0,Colaba,18.91015,72.81676,19,22,4.5
+VEN_029,Dadar Station Flower & Chaat Lane,2,Street Food & Chaat Walk,6,Dadar West,19.01478,72.84708,17,20,4.5
+VEN_030,Vashi Sector 17 Khau Galli,2,Street Food & Chaat Walk,23,Vashi (Navi Mumbai),19.07613,73.0006,18,21,4.5
+VEN_031,Shree Thaker Bhojanalay,3,Regional Thali Lunch,3,Girgaon Chowpatty,18.95358,72.81254,12,14,4.9
+VEN_032,Aaswad Upahar & Mithai Griha,3,Regional Thali Lunch,6,Dadar West,19.01411,72.84486,12,15,4.8
+VEN_033,Pancham Puriwala,3,Regional Thali Lunch,1,Fort / Kala Ghoda,18.9304,72.83659,12,14,4.6
+VEN_034,Soam,3,Regional Thali Lunch,3,Girgaon Chowpatty,18.95459,72.81551,12,15,4.8
+VEN_035,Thackers,3,Regional Thali Lunch,3,Girgaon Chowpatty,18.95568,72.81139,12,14,4.6
+VEN_036,Highway Gomantak,3,Regional Thali Lunch,10,Bandra West,19.06057,72.83392,12,15,4.7
+VEN_037,Sadichha,3,Regional Thali Lunch,10,Bandra West,19.05957,72.83399,12,14,4.6
+VEN_038,Rajdhani Thali,3,Regional Thali Lunch,5,Lower Parel,18.99107,72.83892,12,15,4.5
+VEN_039,Achija,3,Regional Thali Lunch,21,Ghatkopar,19.086,72.90665,12,15,4.6
+VEN_040,Bhagat Tarachand,3,Regional Thali Lunch,22,Mulund,19.17376,72.93669,12,15,4.6
+VEN_041,Britannia & Co.,4,Artisanal Bakery & Tea,1,Fort / Kala Ghoda,18.92782,72.8341,15,18,4.8
+VEN_042,Kyani & Co.,4,Artisanal Bakery & Tea,2,Marine Drive,18.94696,72.82093,15,18,4.7
+VEN_043,Leopold Cafe,4,Artisanal Bakery & Tea,0,Colaba,18.90555,72.81318,16,19,4.6
+VEN_044,Yazdani Bakery,4,Artisanal Bakery & Tea,1,Fort / Kala Ghoda,18.93066,72.83402,15,17,4.7
+VEN_045,Candies,4,Artisanal Bakery & Tea,10,Bandra West,19.05834,72.83136,16,19,4.7
+VEN_046,Theobroma,4,Artisanal Bakery & Tea,0,Colaba,18.90781,72.81686,16,19,4.6
+VEN_047,Mag St. Bread Co.,4,Artisanal Bakery & Tea,5,Lower Parel,18.99586,72.83604,16,18,4.7
+VEN_048,Hearsch Bakery,4,Artisanal Bakery & Tea,10,Bandra West,19.05868,72.82642,16,18,4.6
+VEN_049,Suzette Creperie & Cafe,4,Artisanal Bakery & Tea,10,Bandra West,19.0604,72.83073,16,19,4.7
+VEN_050,Merwans Cake Stop,4,Artisanal Bakery & Tea,14,Andheri West,19.13805,72.82815,16,18,4.5
+VEN_051,Regal Cinema,5,Opening-Night Movie Screening,0,Colaba,18.90403,72.81338,19,22,4.7
+VEN_052,PVR ICON Phoenix Palladium,5,Opening-Night Movie Screening,5,Lower Parel,18.99676,72.83486,19,22,4.8
+VEN_053,PVR Dynamix Mall,5,Opening-Night Movie Screening,13,Juhu,19.10626,72.826,19,22,4.6
+VEN_054,Cinepolis Fun Republic,5,Opening-Night Movie Screening,14,Andheri West,19.14275,72.82918,19,22,4.6
+VEN_055,INOX R-City,5,Opening-Night Movie Screening,21,Ghatkopar,19.08643,72.90721,19,22,4.7
+VEN_056,Plaza Cinema,5,Opening-Night Movie Screening,6,Dadar West,19.01208,72.84779,18,21,4.5
+VEN_057,PVR Maison Jio World Drive,5,Opening-Night Movie Screening,10,Bandra West,19.05981,72.83624,19,22,4.9
+VEN_058,INOX Inorbit,5,Opening-Night Movie Screening,17,Malad West,19.18624,72.84788,19,22,4.6
+VEN_059,Cinepolis Seawoods / Vashi,5,Opening-Night Movie Screening,23,Vashi (Navi Mumbai),19.07521,72.99524,19,22,4.6
+VEN_060,PVR Oberoi Mall,5,Opening-Night Movie Screening,16,Goregaon East,19.1681,72.85493,19,22,4.7
+VEN_061,The Habitat,6,Stand-up Comedy Open Mic,11,Khar,19.0719,72.83138,19,22,4.8
+VEN_062,Canvas Laugh Club,6,Stand-up Comedy Open Mic,5,Lower Parel,19.00112,72.83336,19,22,4.7
+VEN_063,Dorabjee & Sons Comedy Room,6,Stand-up Comedy Open Mic,10,Bandra West,19.06113,72.83555,20,22,4.5
+VEN_064,CLAP Center,6,Stand-up Comedy Open Mic,17,Malad West,19.18425,72.84571,19,22,4.6
+VEN_065,Above The Habitat,6,Stand-up Comedy Open Mic,11,Khar,19.07017,72.8324,20,22,4.8
+VEN_066,The Integral Space,6,Stand-up Comedy Open Mic,5,Lower Parel,18.99374,72.83703,19,21,4.6
+VEN_067,Harkat Studios,6,Stand-up Comedy Open Mic,15,Versova,19.13209,72.81493,19,22,4.7
+VEN_068,Cat Cafe Studio Open Mic,6,Stand-up Comedy Open Mic,15,Versova,19.13245,72.81763,18,21,4.6
+VEN_069,Doolally Taproom Khar,6,Stand-up Comedy Open Mic,11,Khar,19.06796,72.83285,19,22,4.6
+VEN_070,Powai Social Comedy Night,6,Stand-up Comedy Open Mic,20,Powai,19.11988,72.90258,20,22,4.5
+VEN_071,Prithvi Theatre,7,Live Theatre / Drama Play,13,Juhu,19.10724,72.82825,18,21,4.9
+VEN_072,NCPA Tata Theatre,7,Live Theatre / Drama Play,2,Marine Drive,18.93925,72.82269,18,21,4.9
+VEN_073,Shivaji Mandir Natyagruha,7,Live Theatre / Drama Play,6,Dadar West,19.01753,72.84981,17,21,4.7
+VEN_074,Royal Opera House,7,Live Theatre / Drama Play,3,Girgaon Chowpatty,18.95168,72.8097,18,21,4.8
+VEN_075,St. Andrew's Auditorium,7,Live Theatre / Drama Play,10,Bandra West,19.06097,72.83082,18,21,4.6
+VEN_076,Ravindra Natya Mandir,7,Live Theatre / Drama Play,6,Dadar West,19.0175,72.84872,17,21,4.6
+VEN_077,G5A Warehouse,7,Live Theatre / Drama Play,5,Lower Parel,18.99591,72.83744,18,21,4.7
+VEN_078,Nehru Centre Auditorium,7,Live Theatre / Drama Play,4,Worli Sea Face,19.00904,72.81366,18,21,4.6
+VEN_079,Fine Arts Cultural Centre,7,Live Theatre / Drama Play,9,Chembur,19.056,72.9005,17,20,4.6
+VEN_080,Kalidas Natyamandir,7,Live Theatre / Drama Play,22,Mulund,19.17055,72.9433,17,20,4.5
+VEN_081,Jehangir Art Gallery,8,Art Gallery & Museum Walkthrough,1,Fort / Kala Ghoda,18.92593,72.83517,14,17,4.8
+VEN_082,CSMVS Museum,8,Art Gallery & Museum Walkthrough,1,Fort / Kala Ghoda,18.93126,72.83115,14,17,4.9
+VEN_083,Dr. Bhau Daji Lad Museum,8,Art Gallery & Museum Walkthrough,5,Lower Parel,19.00002,72.83789,14,17,4.8
+VEN_084,NGMA Mumbai,8,Art Gallery & Museum Walkthrough,0,Colaba,18.90962,72.81918,14,17,4.7
+VEN_085,Chemould Prescott Road,8,Art Gallery & Museum Walkthrough,1,Fort / Kala Ghoda,18.92775,72.83132,14,17,4.6
+VEN_086,TARQ Gallery,8,Art Gallery & Museum Walkthrough,0,Colaba,18.90534,72.8124,14,17,4.6
+VEN_087,Method Bandra,8,Art Gallery & Museum Walkthrough,10,Bandra West,19.05947,72.83093,15,18,4.6
+VEN_088,Project 88,8,Art Gallery & Museum Walkthrough,0,Colaba,18.90826,72.8165,14,17,4.6
+VEN_089,Pirimal Museum of Art,8,Art Gallery & Museum Walkthrough,5,Lower Parel,18.99765,72.8405,14,17,4.5
+VEN_090,Sakshi Gallery,8,Art Gallery & Museum Walkthrough,0,Colaba,18.90691,72.82124,14,17,4.5
+VEN_091,Shivaji Park Promenade,9,Early Morning Park Walk,6,Dadar West,19.01844,72.84571,6,8,4.9
+VEN_092,Five Gardens,9,Early Morning Park Walk,7,Matunga East,19.02518,72.85746,6,8,4.8
+VEN_093,Joggers Park,9,Early Morning Park Walk,10,Bandra West,19.05911,72.83186,6,8,4.8
+VEN_094,Powai Lake Hiranandani Gardens,9,Early Morning Park Walk,20,Powai,19.11903,72.90547,6,8,4.8
+VEN_095,Diamond Garden,9,Early Morning Park Walk,9,Chembur,19.04922,72.89553,6,8,4.6
+VEN_096,Oval Maidan,9,Early Morning Park Walk,2,Marine Drive,18.94215,72.82436,6,8,4.7
+VEN_097,Priyadarshini Park,9,Early Morning Park Walk,3,Girgaon Chowpatty,18.95531,72.80989,6,8,4.8
+VEN_098,Lokhandwala Joggers Park,9,Early Morning Park Walk,14,Andheri West,19.13847,72.8297,6,8,4.6
+VEN_099,Sagar Vihar Promenade,9,Early Morning Park Walk,23,Vashi (Navi Mumbai),19.07309,72.99854,6,8,4.7
+VEN_100,Sambhaji Park,9,Early Morning Park Walk,22,Mulund,19.17367,72.9388,6,8,4.5
+VEN_101,Juhu Chowpatty North Sands,10,Sunrise Beach Yoga,13,Juhu,19.10756,72.82639,6,8,4.8
+VEN_102,Versova Beach Sunrise Deck,10,Sunrise Beach Yoga,15,Versova,19.13746,72.81639,6,8,4.7
+VEN_103,Girgaon Chowpatty Yoga Point,10,Sunrise Beach Yoga,3,Girgaon Chowpatty,18.95133,72.81066,6,8,4.7
+VEN_104,Carter Road Amphitheatre,10,Sunrise Beach Yoga,10,Bandra West,19.06095,72.83136,6,8,4.8
+VEN_105,Worli Sea Face Walkway,10,Sunrise Beach Yoga,4,Worli Sea Face,19.00959,72.82508,6,8,4.7
+VEN_106,Marine Drive Yoga Stretch,10,Sunrise Beach Yoga,2,Marine Drive,18.9447,72.82506,6,8,4.9
+VEN_107,Dadar Chowpatty Viewing Deck,10,Sunrise Beach Yoga,6,Dadar West,19.01926,72.84948,6,8,4.6
+VEN_108,Aksa / Malad Coastal Point,10,Sunrise Beach Yoga,17,Malad West,19.18593,72.84902,6,8,4.6
+VEN_109,Bandstand Seafront,10,Sunrise Beach Yoga,10,Bandra West,19.05773,72.82949,6,8,4.7
+VEN_110,Colaba Woods Garden,10,Sunrise Beach Yoga,0,Colaba,18.90635,72.81464,6,8,4.6
+VEN_111,Sanjay Gandhi National Park Main Gate,11,Weekend Nature Trail / Trek,19,Borivali (SGNP),19.23509,72.85355,6,9,4.9
+VEN_112,Kanheri Caves Trailhead,11,Weekend Nature Trail / Trek,19,Borivali (SGNP),19.23102,72.85419,6,9,4.9
+VEN_113,Shilonda Forest Trail,11,Weekend Nature Trail / Trek,19,Borivali (SGNP),19.22813,72.86095,6,9,4.8
+VEN_114,Aarey Forest Picnic Point,11,Weekend Nature Trail / Trek,16,Goregaon East,19.1654,72.85035,6,9,4.6
+VEN_115,Maharashtra Nature Park,11,Weekend Nature Trail / Trek,8,Sion,19.04019,72.8652,7,9,4.7
+VEN_116,Yeoor Hills Base Trail,11,Weekend Nature Trail / Trek,22,Mulund,19.1717,72.9422,6,9,4.7
+VEN_117,Parsik Hill Nature Trail,11,Weekend Nature Trail / Trek,23,Vashi (Navi Mumbai),19.07541,72.99653,6,9,4.6
+VEN_118,Powai Hill Forest Edge,11,Weekend Nature Trail / Trek,20,Powai,19.12321,72.90724,6,8,4.5
+VEN_119,Malabar Hill Forest Walkway,11,Weekend Nature Trail / Trek,3,Girgaon Chowpatty,18.94971,72.81347,6,9,4.8
+VEN_120,Trombay Hill Viewpoint,11,Weekend Nature Trail / Trek,9,Chembur,19.04968,72.90145,6,8,4.5
+VEN_121,Marine Drive NCPA Loop,12,Promenade Cycling Session,2,Marine Drive,18.94129,72.82194,6,8,4.9
+VEN_122,Worli Sea Face Cycling Track,12,Promenade Cycling Session,4,Worli Sea Face,19.00957,72.81761,6,8,4.8
+VEN_123,Carter Road to Bandstand Loop,12,Promenade Cycling Session,10,Bandra West,19.05666,72.82924,6,8,4.8
+VEN_124,BKC Cycle Track,12,Promenade Cycling Session,12,Santacruz,19.0829,72.83409,6,8,4.7
+VEN_125,Palm Beach Road Cycle Lane,12,Promenade Cycling Session,23,Vashi (Navi Mumbai),19.07971,72.99917,6,8,4.8
+VEN_126,Powai Lake Loop,12,Promenade Cycling Session,20,Powai,19.1147,72.90795,6,8,4.7
+VEN_127,Eastern Freeway Service Stretch,12,Promenade Cycling Session,9,Chembur,19.05664,72.9019,6,8,4.5
+VEN_128,Colaba Ballard Estate Heritage Loop,12,Promenade Cycling Session,1,Fort / Kala Ghoda,18.92457,72.83199,6,8,4.8
+VEN_129,Juhu Tara Road Morning Loop,12,Promenade Cycling Session,13,Juhu,19.10983,72.82322,6,8,4.6
+VEN_130,Kandivali Thakur Village Loop,12,Promenade Cycling Session,18,Kandivali,19.20647,72.83994,6,8,4.5
+VEN_131,Five Gardens Laughter Circle,13,Laughter Club & Stretching,7,Matunga East,19.02554,72.8561,6,8,4.9
+VEN_132,Shivaji Park Senior Circle,13,Laughter Club & Stretching,6,Dadar West,19.00877,72.84529,6,8,4.9
+VEN_133,Joggers Park Morning Club,13,Laughter Club & Stretching,10,Bandra West,19.05903,72.82696,6,8,4.8
+VEN_134,Ambedkar Garden Club,13,Laughter Club & Stretching,9,Chembur,19.05542,72.89574,6,8,4.7
+VEN_135,Hiranandani Heritage Park,13,Laughter Club & Stretching,20,Powai,19.11675,72.90598,6,8,4.7
+VEN_136,Nana Nani Park,13,Laughter Club & Stretching,3,Girgaon Chowpatty,18.95838,72.80942,6,8,4.9
+VEN_137,Juhu BMC Garden,13,Laughter Club & Stretching,13,Juhu,19.10958,72.82501,6,8,4.6
+VEN_138,Ghatkopar Lions Garden,13,Laughter Club & Stretching,21,Ghatkopar,19.08333,72.90855,6,8,4.7
+VEN_139,Sion Fort Garden,13,Laughter Club & Stretching,8,Sion,19.04248,72.862,6,8,4.6
+VEN_140,Kandivali Mahavir Nagar Park,13,Laughter Club & Stretching,18,Kandivali,19.20553,72.83704,6,8,4.6
+VEN_141,Shree Siddhivinayak Temple,14,Morning Temple Darshan,6,Dadar West,19.01716,72.84951,6,9,4.9
+VEN_142,ISKCON Temple Juhu,14,Morning Temple Darshan,13,Juhu,19.11063,72.82189,6,9,4.9
+VEN_143,Mumbadevi Temple,14,Morning Temple Darshan,3,Girgaon Chowpatty,18.96011,72.80813,6,9,4.8
+VEN_144,Babulnath Temple,14,Morning Temple Darshan,3,Girgaon Chowpatty,18.95439,72.81448,6,9,4.8
+VEN_145,Mahalaxmi Temple,14,Morning Temple Darshan,4,Worli Sea Face,19.00901,72.81389,6,9,4.9
+VEN_146,Asthika Samaj Kochu Guruvayoor,14,Morning Temple Darshan,7,Matunga East,19.02734,72.85502,6,9,4.8
+VEN_147,Shankara Mattham,14,Morning Temple Darshan,7,Matunga East,19.02638,72.85838,6,9,4.8
+VEN_148,Kala Ram Mandir,14,Morning Temple Darshan,9,Chembur,19.05223,72.89758,6,9,4.7
+VEN_149,Walkeshwar Banganga Tank Temple,14,Morning Temple Darshan,3,Girgaon Chowpatty,18.95702,72.81377,6,9,4.8
+VEN_150,Ghatkopar Swaminarayan Mandir,14,Morning Temple Darshan,21,Ghatkopar,19.08782,72.90897,6,9,4.8
+VEN_151,ISKCON Evening Sandhya Aarti,15,Evening Aarti & Bhajan,13,Juhu,19.10459,72.82359,18,20,4.9
+VEN_152,Siddhivinayak Evening Aarti,15,Evening Aarti & Bhajan,6,Dadar West,19.01874,72.84938,18,20,4.9
+VEN_153,Babulnath Evening Darshan,15,Evening Aarti & Bhajan,3,Girgaon Chowpatty,18.95472,72.8133,18,20,4.8
+VEN_154,Bhajan Samaj Hall,15,Evening Aarti & Bhajan,7,Matunga East,19.03105,72.85477,18,20,4.8
+VEN_155,Swaminarayan Mandir Dadar,15,Evening Aarti & Bhajan,6,Dadar West,19.01824,72.84735,18,20,4.8
+VEN_156,Chinmaya Mission Sandeepany,15,Evening Aarti & Bhajan,20,Powai,19.11731,72.9084,18,20,4.8
+VEN_157,Ramakrishna Mission Khar,15,Evening Aarti & Bhajan,11,Khar,19.07198,72.83569,18,20,4.9
+VEN_158,BAPS Mandir Chembur,15,Evening Aarti & Bhajan,9,Chembur,19.0546,72.89937,18,20,4.7
+VEN_159,ISKCON Chowpatty,15,Evening Aarti & Bhajan,3,Girgaon Chowpatty,18.95648,72.81223,18,20,4.9
+VEN_160,Balaji Mandir Vashi,15,Evening Aarti & Bhajan,23,Vashi (Navi Mumbai),19.07611,72.99783,18,20,4.7
+VEN_161,Ramakrishna Mission Meditation Hall,16,Meditation & Mindfulness Circle,11,Khar,19.07016,72.83515,7,9,4.9
+VEN_162,Vipassana Centre Gorai / Borivali,16,Meditation & Mindfulness Circle,19,Borivali (SGNP),19.22726,72.86345,7,10,4.9
+VEN_163,The Yoga Institute,16,Meditation & Mindfulness Circle,12,Santacruz,19.08157,72.83268,7,9,4.9
+VEN_164,Kaivalyadhama Yoga Center,16,Meditation & Mindfulness Circle,2,Marine Drive,18.94617,72.8242,7,9,4.8
+VEN_165,Art of Living Center Bandra,16,Meditation & Mindfulness Circle,10,Bandra West,19.06122,72.83165,7,9,4.7
+VEN_166,Heartfulness Meditation Center,16,Meditation & Mindfulness Circle,20,Powai,19.11782,72.90341,7,9,4.7
+VEN_167,Brahma Kumaris Peace Hall,16,Meditation & Mindfulness Circle,7,Matunga East,19.02805,72.85456,7,9,4.7
+VEN_168,Osho Tapoban Center,16,Meditation & Mindfulness Circle,14,Andheri West,19.14047,72.82837,7,9,4.6
+VEN_169,Sri Aurobindo Society,16,Meditation & Mindfulness Circle,0,Colaba,18.9055,72.81363,8,10,4.7
+VEN_170,Isha Yoga Center,16,Meditation & Mindfulness Circle,5,Lower Parel,18.99865,72.83545,7,9,4.8
+VEN_171,Mount Mary Basilica,17,Heritage Shrine / Church Visit,10,Bandra West,19.05761,72.83069,9,12,4.9
+VEN_172,St. Thomas Cathedral,17,Heritage Shrine / Church Visit,1,Fort / Kala Ghoda,18.92898,72.83194,9,12,4.8
+VEN_173,Afghan Church,17,Heritage Shrine / Church Visit,0,Colaba,18.90639,72.81502,9,12,4.8
+VEN_174,St. Michael's Church,17,Heritage Shrine / Church Visit,6,Dadar West,19.01326,72.84434,9,12,4.8
+VEN_175,Gloria Church,17,Heritage Shrine / Church Visit,5,Lower Parel,18.99582,72.83633,9,12,4.7
+VEN_176,St. Andrew's Church,17,Heritage Shrine / Church Visit,10,Bandra West,19.06044,72.83377,9,12,4.7
+VEN_177,Holy Name Cathedral,17,Heritage Shrine / Church Visit,0,Colaba,18.90971,72.81404,9,12,4.7
+VEN_178,Our Lady of Salvation Church,17,Heritage Shrine / Church Visit,6,Dadar West,19.01683,72.84535,9,12,4.7
+VEN_179,St. Peter's Church,17,Heritage Shrine / Church Visit,10,Bandra West,19.05962,72.82936,9,12,4.6
+VEN_180,Our Lady of Health Church,17,Heritage Shrine / Church Visit,15,Versova,19.13555,72.81168,9,12,4.6
+VEN_181,Meeples Board Game Cafe,18,Board Games & Strategy Cafe,10,Bandra West,19.06096,72.83391,17,21,4.8
+VEN_182,Doolally Board Game Lounge,18,Board Games & Strategy Cafe,14,Andheri West,19.13776,72.82974,17,21,4.7
+VEN_183,The Boardroom Cafe,18,Board Games & Strategy Cafe,5,Lower Parel,18.99934,72.83586,17,21,4.7
+VEN_184,Pair A Dice Cafe,18,Board Games & Strategy Cafe,14,Andheri West,19.13859,72.82877,17,21,4.8
+VEN_185,Doolally Khar Game Corner,18,Board Games & Strategy Cafe,11,Khar,19.07016,72.83173,17,21,4.7
+VEN_186,Powai Social Board Game Table,18,Board Games & Strategy Cafe,20,Powai,19.11791,72.9069,17,21,4.6
+VEN_187,Chai & Games Hub,18,Board Games & Strategy Cafe,17,Malad West,19.19035,72.84952,17,20,4.6
+VEN_188,Colaba Social Game Corner,18,Board Games & Strategy Cafe,0,Colaba,18.91295,72.81252,17,21,4.6
+VEN_189,Chembur Social Tabletop,18,Board Games & Strategy Cafe,9,Chembur,19.05352,72.89977,17,20,4.5
+VEN_190,Vashi Game Lounge,18,Board Games & Strategy Cafe,23,Vashi (Navi Mumbai),19.08078,72.99614,17,20,4.5
+VEN_191,Matunga Gymkhana Indoor Hall,19,Carrom & Chess Club,7,Matunga East,19.02576,72.85475,15,18,4.8
+VEN_192,Shivaji Park Gymkhana,19,Carrom & Chess Club,6,Dadar West,19.01157,72.84654,15,18,4.8
+VEN_193,Chembur Gymkhana,19,Carrom & Chess Club,9,Chembur,19.04944,72.89969,15,18,4.7
+VEN_194,PJ Hindu Gymkhana,19,Carrom & Chess Club,2,Marine Drive,18.94412,72.82691,15,18,4.8
+VEN_195,Bombay Gymkhana,19,Carrom & Chess Club,1,Fort / Kala Ghoda,18.93074,72.83176,15,18,4.8
+VEN_196,Khar Gymkhana,19,Carrom & Chess Club,11,Khar,19.06767,72.83489,15,18,4.7
+VEN_197,Andheri Recreation Club,19,Carrom & Chess Club,14,Andheri West,19.13473,72.83332,15,18,4.6
+VEN_198,Ghatkopar Jolly Gymkhana,19,Carrom & Chess Club,21,Ghatkopar,19.08873,72.90622,15,18,4.7
+VEN_199,Mulund Gymkhana,19,Carrom & Chess Club,22,Mulund,19.16925,72.94504,15,18,4.6
+VEN_200,Navi Mumbai Sports Association,19,Carrom & Chess Club,23,Vashi (Navi Mumbai),19.07501,73.00125,15,18,4.6
+VEN_201,Prabodhankar Thackeray Krida Sankul,20,Badminton Doubles Court,23,Vashi (Navi Mumbai),19.07131,72.99666,18,21,4.7
+VEN_202,Andheri Sports Complex,20,Badminton Doubles Court,14,Andheri West,19.13805,72.82886,18,21,4.7
+VEN_203,Matunga Gymkhana Courts,20,Badminton Doubles Court,7,Matunga East,19.02673,72.85781,18,21,4.8
+VEN_204,Goregaon Sports Club,20,Badminton Doubles Court,17,Malad West,19.18405,72.84677,18,21,4.7
+VEN_205,National Sports Club of India (NSCI),20,Badminton Doubles Court,4,Worli Sea Face,19.00861,72.81673,18,21,4.8
+VEN_206,Kandivali Thakur Sports Complex,20,Badminton Doubles Court,18,Kandivali,19.20714,72.83519,18,21,4.6
+VEN_207,IIT Bombay / Powai Shuttle Arena,20,Badminton Doubles Court,20,Powai,19.11402,72.90885,18,21,4.7
+VEN_208,Chembur Gymkhana Badminton Hall,20,Badminton Doubles Court,9,Chembur,19.05217,72.89744,18,21,4.6
+VEN_209,Dadar Club Indoor Courts,20,Badminton Doubles Court,6,Dadar West,19.02075,72.84814,18,21,4.6
+VEN_210,Kalidas Sports Complex,20,Badminton Doubles Court,22,Mulund,19.17648,72.94183,18,21,4.6
+VEN_211,Doolally Taproom Quiz Night,21,Pub Quiz / Trivia Night,11,Khar,19.07507,72.83805,19,22,4.8
+VEN_212,Woodside Inn Trivia,21,Pub Quiz / Trivia Night,0,Colaba,18.90695,72.81687,19,22,4.7
+VEN_213,Lower Parel Social Quiz,21,Pub Quiz / Trivia Night,5,Lower Parel,18.99923,72.84028,20,22,4.6
+VEN_214,The Irish House,21,Pub Quiz / Trivia Night,17,Malad West,19.18431,72.84884,19,22,4.6
+VEN_215,Effingut Brewerkz,21,Pub Quiz / Trivia Night,0,Colaba,18.91021,72.81004,19,22,4.7
+VEN_216,Toto's Garage,21,Pub Quiz / Trivia Night,10,Bandra West,19.05671,72.82498,20,22,4.7
+VEN_217,Powai Social Trivia,21,Pub Quiz / Trivia Night,20,Powai,19.11718,72.90745,19,22,4.6
+VEN_218,Versova Social,21,Pub Quiz / Trivia Night,15,Versova,19.1385,72.81394,19,22,4.6
+VEN_219,The Finch,21,Pub Quiz / Trivia Night,14,Andheri West,19.14211,72.82529,19,22,4.6
+VEN_220,3 Wise Monkeys,21,Pub Quiz / Trivia Night,11,Khar,19.06566,72.83352,19,22,4.5
+VEN_221,Rekha Goyal Pottery Studio,22,Pottery & Clay Workshop,10,Bandra West,19.06062,72.83,14,17,4.8
+VEN_222,The Pottery Lab,22,Pottery & Clay Workshop,10,Bandra West,19.0545,72.82985,14,17,4.8
+VEN_223,Clay Station Mumbai,22,Pottery & Clay Workshop,14,Andheri West,19.13477,72.83041,14,17,4.7
+VEN_224,Studio Potters Market,22,Pottery & Clay Workshop,4,Worli Sea Face,19.00922,72.8131,14,17,4.7
+VEN_225,Earth & Fire Ceramic Studio,22,Pottery & Clay Workshop,20,Powai,19.11657,72.90301,14,17,4.6
+VEN_226,Kala Ghoda Clay Collective,22,Pottery & Clay Workshop,1,Fort / Kala Ghoda,18.92821,72.83559,14,17,4.7
+VEN_227,Versova Art & Clay House,22,Pottery & Clay Workshop,15,Versova,19.13228,72.81501,14,17,4.6
+VEN_228,Chembur Creative Craft Studio,22,Pottery & Clay Workshop,9,Chembur,19.05001,72.89733,14,17,4.5
+VEN_229,Juhu Terracotta Studio,22,Pottery & Clay Workshop,13,Juhu,19.1064,72.8224,14,17,4.6
+VEN_230,Malad Ceramic Works,22,Pottery & Clay Workshop,17,Malad West,19.18534,72.84413,14,17,4.5
+VEN_231,David Sassoon Library & Reading Room,23,Silent Library Reading Hour,1,Fort / Kala Ghoda,18.93328,72.83329,10,13,4.9
+VEN_232,Asiatic Society Library,23,Silent Library Reading Hour,1,Fort / Kala Ghoda,18.92662,72.83374,10,13,4.9
+VEN_233,J.N. Petit Institute Library,23,Silent Library Reading Hour,1,Fort / Kala Ghoda,18.92809,72.83265,10,13,4.8
+VEN_234,Mumbai Marathi Grantha Sangrahalaya,23,Silent Library Reading Hour,6,Dadar West,19.01841,72.84975,10,13,4.7
+VEN_235,Trilogy Curated Bookshop & Library,23,Silent Library Reading Hour,10,Bandra West,19.05834,72.82864,11,14,4.9
+VEN_236,People's Free Reading Room,23,Silent Library Reading Hour,2,Marine Drive,18.94258,72.81647,10,13,4.7
+VEN_237,Matunga Reading Room,23,Silent Library Reading Hour,7,Matunga East,19.02407,72.85967,10,13,4.6
+VEN_238,British Council Library Hub,23,Silent Library Reading Hour,5,Lower Parel,19.00173,72.83624,10,13,4.7
+VEN_239,Powai Hiranandani Reading Corner,23,Silent Library Reading Hour,20,Powai,19.11929,72.90643,10,13,4.6
+VEN_240,Chembur Public Reading Room,23,Silent Library Reading Hour,9,Chembur,19.05904,72.90211,10,13,4.5
+VEN_241,Kitab Khana,24,Book Club Discussion,1,Fort / Kala Ghoda,18.92805,72.83081,15,18,4.9
+VEN_242,Title Waves Bookstore,24,Book Club Discussion,10,Bandra West,19.05565,72.83059,15,18,4.8
+VEN_243,Fictionary Book Cafe,24,Book Club Discussion,10,Bandra West,19.05777,72.82652,15,18,4.7
+VEN_244,Leaping Windows Comic & Book Cafe,24,Book Club Discussion,15,Versova,19.13313,72.81105,15,18,4.8
+VEN_245,Crossword Kemps / Lower Parel,24,Book Club Discussion,5,Lower Parel,19.00183,72.83907,15,18,4.6
+VEN_246,Wayword & Wise,24,Book Club Discussion,1,Fort / Kala Ghoda,18.92835,72.8369,15,18,4.8
+VEN_247,Grantha Book Club,24,Book Club Discussion,6,Dadar West,19.01707,72.8457,15,18,4.6
+VEN_248,Powai Readers Circle,24,Book Club Discussion,20,Powai,19.12166,72.907,15,18,4.6
+VEN_249,Juhu Prithvi Book Corner,24,Book Club Discussion,13,Juhu,19.10407,72.82451,15,18,4.8
+VEN_250,Matunga Book Lovers Meet,24,Book Club Discussion,7,Matunga East,19.02567,72.85279,15,18,4.6
+VEN_251,Kala Ghoda Heritage Precinct,25,Photography Walk & Critique,1,Fort / Kala Ghoda,18.93068,72.83798,7,10,4.9
+VEN_252,Ranwar Village Chapel Road,25,Photography Walk & Critique,10,Bandra West,19.05617,72.83148,7,10,4.8
+VEN_253,Dadar Flower Market Morning Walk,25,Photography Walk & Critique,6,Dadar West,19.01525,72.84664,6,9,4.9
+VEN_254,Sassoon Dock Early Morning,25,Photography Walk & Critique,0,Colaba,18.90609,72.81228,6,9,4.8
+VEN_255,Banganga Tank & Walkeshwar,25,Photography Walk & Critique,3,Girgaon Chowpatty,18.95489,72.81093,7,10,4.8
+VEN_256,Worli Koliwada Fishing Village,25,Photography Walk & Critique,4,Worli Sea Face,19.00898,72.81532,7,10,4.7
+VEN_257,Versova Koliwada Harbour,25,Photography Walk & Critique,15,Versova,19.13415,72.81148,7,10,4.7
+VEN_258,Ballard Estate Art Deco Walk,25,Photography Walk & Critique,1,Fort / Kala Ghoda,18.92693,72.83509,7,10,4.8
+VEN_259,Mahim Fort & Seafront,25,Photography Walk & Critique,6,Dadar West,19.01813,72.84541,7,10,4.6
+VEN_260,Marine Drive Art Deco Stretch,25,Photography Walk & Critique,2,Marine Drive,18.94352,72.8241,7,10,4.8
+VEN_261,Horniman Circle & Asiatic Steps,26,Heritage Architecture Walk,1,Fort / Kala Ghoda,18.92419,72.83456,7,10,4.9
+VEN_262,CSMT & DN Road Heritage Mile,26,Heritage Architecture Walk,1,Fort / Kala Ghoda,18.92671,72.83463,7,10,4.9
+VEN_263,Gateway of India & Apollo Bunder,26,Heritage Architecture Walk,0,Colaba,18.90566,72.80992,7,10,4.9
+VEN_264,Bandra Mount Mary & Ranwar Walk,26,Heritage Architecture Walk,10,Bandra West,19.0556,72.8302,8,10,4.8
+VEN_265,Matunga Five Gardens Art Deco Walk,26,Heritage Architecture Walk,7,Matunga East,19.02851,72.85399,7,10,4.7
+VEN_266,Mani Bhavan & Gamdevi Precinct,26,Heritage Architecture Walk,3,Girgaon Chowpatty,18.95637,72.80885,8,11,4.8
+VEN_267,Oval Maidan Victorian Gothic Walk,26,Heritage Architecture Walk,2,Marine Drive,18.9431,72.8192,7,10,4.9
+VEN_268,Khotachiwadi Heritage Village,26,Heritage Architecture Walk,3,Girgaon Chowpatty,18.95314,72.81312,8,10,4.8
+VEN_269,Worli Fort & Seafront Walk,26,Heritage Architecture Walk,4,Worli Sea Face,19.00615,72.81449,7,10,4.7
+VEN_270,Sion Fort Hillock Walk,26,Heritage Architecture Walk,8,Sion,19.0445,72.86206,7,10,4.6
+VEN_271,Gateway of India Ferry Wharf,27,Ferry Ride & Coastal Exploration,0,Colaba,18.90966,72.81161,15,18,4.8
+VEN_272,Ferry Wharf (Bhaucha Dhakka),27,Ferry Ride & Coastal Exploration,5,Lower Parel,18.99894,72.84047,15,18,4.6
+VEN_273,Versova – Madh Island Jetty,27,Ferry Ride & Coastal Exploration,15,Versova,19.12857,72.81176,15,18,4.7
+VEN_274,Marve – Manori Ferry Point,27,Ferry Ride & Coastal Exploration,17,Malad West,19.18817,72.84661,15,18,4.7
+VEN_275,Gorai Creek Jetty,27,Ferry Ride & Coastal Exploration,19,Borivali (SGNP),19.23023,72.85671,15,18,4.7
+VEN_276,Belapur / Vashi Creek Promenade,27,Ferry Ride & Coastal Exploration,23,Vashi (Navi Mumbai),19.07552,72.99777,15,18,4.6
+VEN_277,Bandstand Coastal Rocks,27,Ferry Ride & Coastal Exploration,10,Bandra West,19.06258,72.83071,16,18,4.7
+VEN_278,Girgaon Chowpatty Boat Point,27,Ferry Ride & Coastal Exploration,3,Girgaon Chowpatty,18.95562,72.81198,16,18,4.6
+VEN_279,Worli Sea Face Jetty View,27,Ferry Ride & Coastal Exploration,4,Worli Sea Face,19.00709,72.81437,16,18,4.6
+VEN_280,Marine Drive Princess Street Promenade,27,Ferry Ride & Coastal Exploration,2,Marine Drive,18.94426,72.82117,16,18,4.8
+VEN_281,Dadar TT Circle Pickup Point,28,Day-Trip Outstation Carpool,6,Dadar West,19.0176,72.85304,6,9,4.7
+VEN_282,Sion Highway Junction,28,Day-Trip Outstation Carpool,8,Sion,19.04416,72.86268,6,9,4.6
+VEN_283,Chembur Diamond Garden Pickup,28,Day-Trip Outstation Carpool,9,Chembur,19.05434,72.89829,6,9,4.7
+VEN_284,Vashi Plaza Highway Pickup,28,Day-Trip Outstation Carpool,23,Vashi (Navi Mumbai),19.07021,72.99564,6,9,4.8
+VEN_285,Bandra Kalanagar Junction,28,Day-Trip Outstation Carpool,10,Bandra West,19.05499,72.8292,6,9,4.7
+VEN_286,Andheri WEH Metro Pickup,28,Day-Trip Outstation Carpool,14,Andheri West,19.13808,72.83293,6,9,4.7
+VEN_287,Borivali National Park Gate Pickup,28,Day-Trip Outstation Carpool,19,Borivali (SGNP),19.23012,72.85767,6,9,4.7
+VEN_288,Powai Hiranandani Main Gate,28,Day-Trip Outstation Carpool,20,Powai,19.11992,72.90013,6,9,4.7
+VEN_289,Mulund Check Naka Pickup,28,Day-Trip Outstation Carpool,22,Mulund,19.17412,72.94358,6,9,4.6
+VEN_290,Ghatkopar LBS Marg Junction,28,Day-Trip Outstation Carpool,21,Ghatkopar,19.08209,72.91026,6,9,4.6
+VEN_291,Prithvi Cafe Chai Adda,29,Evening Chai & Current Affairs,13,Juhu,19.10751,72.82395,16,19,4.9
+VEN_292,Cafe Military,29,Evening Chai & Current Affairs,1,Fort / Kala Ghoda,18.92995,72.83888,16,19,4.7
+VEN_293,Koolar & Co.,29,Evening Chai & Current Affairs,7,Matunga East,19.02831,72.85687,16,19,4.8
+VEN_294,Dadar Plaza Tea Corner,29,Evening Chai & Current Affairs,6,Dadar West,19.01573,72.84573,16,19,4.6
+VEN_295,Grandmama's Tea Lounge,29,Evening Chai & Current Affairs,9,Chembur,19.05341,72.89717,16,19,4.6
+VEN_296,Tea Villa Cafe,29,Evening Chai & Current Affairs,10,Bandra West,19.05984,72.82888,16,19,4.6
+VEN_297,Powai Lakefront Chai Point,29,Evening Chai & Current Affairs,20,Powai,19.11905,72.90649,16,19,4.6
+VEN_298,Marine Drive Sunset Parapet,29,Evening Chai & Current Affairs,2,Marine Drive,18.94586,72.82095,17,19,4.9
+VEN_299,Sion Circle Irani Tea House,29,Evening Chai & Current Affairs,8,Sion,19.04131,72.86105,16,19,4.6
+VEN_300,Ghatkopar Pant Nagar Tea Spot,29,Evening Chai & Current Affairs,21,Ghatkopar,19.08467,72.90834,16,19,4.6
+VEN_301,Bandra West Cafes Collective,30,Language Exchange Meetup,10,Bandra West,19.06156,72.82777,17,20,4.7
+VEN_302,Kala Ghoda Art Cafe,30,Language Exchange Meetup,1,Fort / Kala Ghoda,18.93054,72.83659,17,20,4.8
+VEN_303,Lower Parel Social Community Table,30,Language Exchange Meetup,5,Lower Parel,18.99865,72.84155,17,20,4.7
+VEN_304,Andheri West Versova Art House,30,Language Exchange Meetup,15,Versova,19.13281,72.81064,17,20,4.7
+VEN_305,Powai Hiranandani Galleria Cafe,30,Language Exchange Meetup,20,Powai,19.1134,72.90939,17,20,4.6
+VEN_306,Dadar Shivaji Park Cultural Club,30,Language Exchange Meetup,6,Dadar West,19.01851,72.84772,17,20,4.7
+VEN_307,Colaba Causeway Cultural Cafe,30,Language Exchange Meetup,0,Colaba,18.90827,72.81162,17,20,4.6
+VEN_308,Khar Habitat Lounge,30,Language Exchange Meetup,11,Khar,19.07603,72.83398,17,20,4.7
+VEN_309,Santacruz Community Study Cafe,30,Language Exchange Meetup,12,Santacruz,19.08436,72.83753,17,20,4.5
+VEN_310,Vashi Sector 17 Coffee House,30,Language Exchange Meetup,23,Vashi (Navi Mumbai),19.0765,72.99872,17,20,4.5
+VEN_311,Carter Road Dog Park & Promenade,31,Pet-Friendly Park Hangout,10,Bandra West,19.05769,72.83126,16,19,4.8
+VEN_312,Cat Cafe Studio,31,Pet-Friendly Park Hangout,15,Versova,19.13945,72.81711,16,19,4.9
+VEN_313,Powai Pet-Friendly Trail,31,Pet-Friendly Park Hangout,20,Powai,19.12183,72.90438,16,19,4.7
+VEN_314,Five Gardens Evening Walk,31,Pet-Friendly Park Hangout,7,Matunga East,19.02538,72.85594,16,19,4.7
+VEN_315,Joggers Park Pet Corner,31,Pet-Friendly Park Hangout,10,Bandra West,19.0598,72.83281,16,19,4.7
+VEN_316,Priyadarshini Park Pet Zone,31,Pet-Friendly Park Hangout,3,Girgaon Chowpatty,18.95054,72.81683,16,19,4.7
+VEN_317,Chembur Diamond Garden Corner,31,Pet-Friendly Park Hangout,9,Chembur,19.05094,72.89825,16,19,4.6
+VEN_318,Andheri Lokhandwala Backroad Park,31,Pet-Friendly Park Hangout,14,Andheri West,19.1355,72.8246,16,19,4.6
+VEN_319,Malad Mindspace Promenade,31,Pet-Friendly Park Hangout,17,Malad West,19.18878,72.84731,16,19,4.6
+VEN_320,Mulund Cypress Garden,31,Pet-Friendly Park Hangout,22,Mulund,19.1703,72.93842,16,19,4.5
