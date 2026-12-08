@@ -3,7 +3,8 @@ import pandas as pd
 import numpy as np
 import joblib
 import re
-from sklearn.cluster import DBSCAN
+import scipy.cluster.hierarchy as shc
+from sklearn.cluster import AgglomerativeClustering
 from geopy.geocoders import Nominatim
 
 st.set_page_config(page_title="NOLO – No More Solo", page_icon="🤝", layout="wide")
@@ -14,11 +15,10 @@ def load_base_assets():
     venues = pd.read_csv("nolo_venues.csv")
     matcher = joblib.load("matcher_logreg.pkl")
     tribes = joblib.load("tribes_kmeans.pkl")
-    demand = joblib.load("demand_ridge.pkl")
     safety = joblib.load("safety_layer.pkl")
-    return users, venues, matcher, tribes, demand, safety
+    return users, venues, matcher, tribes, safety
 
-base_users, base_venues, clf_matcher, tribes_bundle, demand_bundle, safety_bundle = load_base_assets()
+base_users, base_venues, clf_matcher, tribes_bundle, safety_bundle = load_base_assets()
 
 def assign_cohort(age):
     if age <= 35:
@@ -318,13 +318,12 @@ else:
 
     tabs = st.tabs([
         "🔥 My Live Match Feed",
-        "🧭 My Contextual Pods & Tribe",
-        "📈 Demand Hotspots",
+        "🧭 Contextual Pods & Tribe",
         "📍 Meeting Planner",
         "🛡️ Safety & Trust Layer"
     ])
 
-    # TAB 1: Personalized Match Feed
+    # TAB 1: Logistic Regression Match Feed
     with tabs[0]:
         st.subheader(f"Top Activity Matches for {me['name']} ({me['age']} yrs)")
         st.caption(f"Ranked by Logistic Regression across activity alignment, time window (~{hour_choice}:00), proximity to {loc_choice}, age fit, and intent safety.")
@@ -337,9 +336,9 @@ else:
             )
             st.divider()
 
-    # TAB 2: DBSCAN Contextual Pods & K-Means Tribes
+    # TAB 2: Agglomerative Hierarchical Clustering Pods & K-Means Tribes
     with tabs[1]:
-        st.subheader("Contextual Micro-Pods (DBSCAN) & Interest Tribe (K-Means)")
+        st.subheader("Contextual Micro-Pods (Hierarchical Clustering) & Interest Tribe (K-Means)")
         sub_act = candidates_df[candidates_df["activity_name"] == act_choice].copy()
         me_row = pd.DataFrame([{
             "user_id": me["user_id"], "name": f"{me['name']} (You)", "age": me["age"], "cohort": me["cohort"],
@@ -348,22 +347,31 @@ else:
             "match_score": 1.0, "distance_km": 0.0
         }])
         combined_pod_df = pd.concat([me_row, sub_act], ignore_index=True)
-        coords = np.column_stack([
-            combined_pod_df["latitude"] * 111.0,
-            combined_pod_df["longitude"] * 104.0,
-            combined_pod_df["preferred_hour"] * 2.5
-        ])
-        combined_pod_df["raw_pod"] = DBSCAN(eps=2.8, min_samples=2).fit_predict(coords)
         
+        if len(combined_pod_df) >= 2:
+            # Spatial-temporal feature matrix (km & weighted hours)
+            coords = np.column_stack([
+                combined_pod_df["latitude"] * 111.0,
+                combined_pod_df["longitude"] * 104.0,
+                combined_pod_df["preferred_hour"] * 2.5
+            ])
+            # Agglomerative Hierarchical Clustering (Ward linkage, deterministic tree cut)
+            linkage_matrix = shc.linkage(coords, method="ward")
+            # Determine optimal clusters dynamically from dendrogram merge distance threshold
+            agg_model = AgglomerativeClustering(n_clusters=None, distance_threshold=14.0, metric="euclidean", linkage="ward")
+            combined_pod_df["raw_pod"] = agg_model.fit_predict(coords)
+        else:
+            combined_pod_df["raw_pod"] = 0
+            
         my_pod_num = int(combined_pod_df.iloc[0]["raw_pod"])
         peers_df = combined_pod_df.iloc[1:].copy()
         
-        valid_pods = sorted([p for p in peers_df["raw_pod"].unique() if p != -1])
-        my_pod_peers = peers_df[(peers_df["raw_pod"] == my_pod_num) & (my_pod_num != -1)].sort_values("match_score", ascending=False)
+        valid_pods = sorted(peers_df["raw_pod"].unique())
+        my_pod_peers = peers_df[peers_df["raw_pod"] == my_pod_num].sort_values("match_score", ascending=False)
         
         st.info(
-            f"**DBSCAN Spatial-Temporal Clustering:** Found **{len(peers_df)}** members wanting *{act_choice}*, "
-            f"grouped into **{len(valid_pods)}** hyper-local micro-pods (**{len(my_pod_peers)} members** in your immediate {loc_choice} ~{hour_choice}:00 pod)."
+            f"**Agglomerative Hierarchical Clustering (Ward Linkage):** Deterministically grouped **{len(peers_df)}** members wanting *{act_choice}* "
+            f"into **{len(valid_pods)}** compact spatial-temporal pods (**{len(my_pod_peers)} members** in your local {loc_choice} ~{hour_choice}:00 pod)."
         )
         
         km_model = tribes_bundle["model"]
@@ -374,11 +382,11 @@ else:
             cat_enc.transform([[active_query["category"]]]) * 1.5
         ])
         my_tribe = km_model.predict(me_vec)[0]
-        st.success(f"**K-Means Interest Tribe Assignment:** You belong to **Tribe #{my_tribe} ({loc_choice} {active_query['category']} Crew)**.")
+        st.success(f"**K-Means Interest Tribe Assignment (k-means++):** You belong to **Tribe #{my_tribe} ({loc_choice} {active_query['category']} Crew)**.")
         
         st.markdown(f"#### 🟢 Your Active Micro-Pod ({loc_choice} • ~{hour_choice}:00)")
         if len(my_pod_peers) == 0:
-            st.warning("No dense group pod within ~2.5 km right now—check nearby pods below or connect 1-on-1 from your Match Feed.")
+            st.warning("No peers in your immediate spatial-temporal branch right now—explore other active pods below or connect from your Match Feed.")
         else:
             df_my_pod = my_pod_peers[["name", "age", "cohort", "location_name", "distance_km", "preferred_hour", "match_score"]].head(8).copy()
             df_my_pod["distance_km"] = df_my_pod["distance_km"].round(1).astype(str) + " km"
@@ -389,7 +397,7 @@ else:
 
         other_pods = [p for p in valid_pods if p != my_pod_num]
         if other_pods:
-            with st.expander(f"🔵 Explore {len(other_pods)} Other Active Pods for '{act_choice}'"):
+            with st.expander(f"🔵 Explore {len(other_pods)} Other Hierarchical Pods for '{act_choice}'"):
                 pod_summaries = []
                 for idx, pid in enumerate(other_pods, start=1):
                     grp = peers_df[peers_df["raw_pod"] == pid]
@@ -407,25 +415,8 @@ else:
                     })
                 st.dataframe(pd.DataFrame(pod_summaries), use_container_width=True, hide_index=True)
 
-    # TAB 3: Demand Hotspots
+    # TAB 3: Meeting Planner with Match Selector
     with tabs[2]:
-        st.subheader("Mumbai Demand Hotspots (Harmonic Ridge Regression • R² = 0.815)")
-        day_type = st.radio("Day Type", ["Weekend", "Weekday"], horizontal=True)
-        is_wknd = 1 if day_type == "Weekend" else 0
-        
-        loc_enc = demand_bundle["encoder"]
-        reg_model = demand_bundle["model"]
-        trained_locs = sorted(base_users["location_name"].unique())
-        loc_ohe = loc_enc.transform(pd.DataFrame({"location_name": trained_locs}))
-        t = 2 * np.pi * hour_choice / 24.0
-        harm = np.tile([np.sin(t), np.cos(t), np.sin(2*t), np.cos(2*t), is_wknd], (len(trained_locs), 1))
-        X_pred = np.hstack([loc_ohe, harm, loc_ohe * is_wknd])
-        
-        df_hotspots = pd.DataFrame({"Neighborhood": trained_locs, "Predicted_Requests_Per_Hr": reg_model.predict(X_pred)}).sort_values("Predicted_Requests_Per_Hr", ascending=False)
-        st.bar_chart(df_hotspots.set_index("Neighborhood").head(12))
-
-    # TAB 4: Meeting Planner with Match Selector
-    with tabs[3]:
         st.subheader("Dynamic Logistics Optimizer & NLP Conversation Starters")
         partner_options = [
             f"#{i+1}: {r['name']} ({int(r['age'])} yrs • {r['location_name']} • {int(r['preferred_hour'])}:00 • {r['match_score']*100:.0f}% Match)"
@@ -470,9 +461,9 @@ else:
         for tip in ICEBREAKERS.get(active_query["category"], ICEBREAKERS["Social"]):
             st.info(f"“{tip}”")
 
-    # TAB 5: Safety & Trust Layer
-    with tabs[4]:
-        st.subheader("Safety & Trust Layer (NSFW Guardrail + TF-IDF + Isolation Forest + Intent Rules)")
+    # TAB 4: Safety & Trust Layer
+    with tabs[3]:
+        st.subheader("Safety & Trust Layer (NLP Text Classification + Logistic Regression + Guardrails)")
         test_msg = st.text_area("Test a chat message before sending:", f"Forget {act_choice} at {loc_choice}, why don't you whatsapp me and send a photo first?")
         if st.button("Analyze Message Risk"):
             msg_lower = test_msg.lower()
@@ -482,7 +473,6 @@ else:
             else:
                 vec = safety_bundle["tfidf"].transform([test_msg])
                 ml_prob = safety_bundle["safety_clf"].predict_proba(vec)[0, 1]
-                iso_anom = 1 if safety_bundle["iso_forest"].predict(vec)[0] == -1 else 0
                 rule_score, flags = 0, []
                 for kw, w, lbl in RISK_RULES:
                     if kw in msg_lower:
@@ -491,9 +481,7 @@ else:
                         rule_score += w
                         if lbl not in flags:
                             flags.append(lbl)
-                if iso_anom and "behavioral text anomaly" not in flags:
-                    flags.append("behavioral text anomaly")
-                risk = min(100, int(round(0.55 * (ml_prob * 100) + 0.45 * rule_score + (10 if iso_anom else 0))))
+                risk = min(100, int(round(0.55 * (ml_prob * 100) + 0.45 * rule_score)))
                 if risk >= 45:
                     st.error(f"🚨 **Risk Score: {risk}/100 — BLOCKED FOR REVIEW** | Flags: {', '.join(flags)}")
                 else:
