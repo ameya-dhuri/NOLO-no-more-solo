@@ -338,7 +338,7 @@ else:
 
     # TAB 2: Agglomerative Hierarchical Clustering Pods & K-Means Tribes
     with tabs[1]:
-        st.subheader("Contextual Micro-Pods (Hierarchical Clustering) & Interest Tribe (K-Means)")
+        st.subheader("Contextual Micro-Pods & Interest Tribe ")
         sub_act = candidates_df[candidates_df["activity_name"] == act_choice].copy()
         me_row = pd.DataFrame([{
             "user_id": me["user_id"], "name": f"{me['name']} (You)", "age": me["age"], "cohort": me["cohort"],
@@ -417,7 +417,7 @@ else:
 
     # TAB 3: Meeting Planner with Match Selector
     with tabs[2]:
-        st.subheader("Dynamic Logistics Optimizer & NLP Conversation Starters")
+        st.subheader("Logistics Optimizer & Conversation Starters")
         partner_options = [
             f"#{i+1}: {r['name']} ({int(r['age'])} yrs • {r['location_name']} • {int(r['preferred_hour'])}:00 • {r['match_score']*100:.0f}% Match)"
             for i, r in top_matches.iterrows()
@@ -463,7 +463,7 @@ else:
 
     # TAB 4: Safety & Trust Layer
     with tabs[3]:
-        st.subheader("Safety & Trust Layer (NLP Text Classification + Logistic Regression + Guardrails)")
+        st.subheader("Safety & Trust Layer")
         test_msg = st.text_area("Test a chat message before sending:", f"Forget {act_choice} at {loc_choice}, why don't you whatsapp me and send a photo first?")
         if st.button("Analyze Message Risk"):
             msg_lower = test_msg.lower()
