@@ -370,8 +370,8 @@ else:
         my_pod_peers = peers_df[peers_df["raw_pod"] == my_pod_num].sort_values("match_score", ascending=False)
         
         st.info(
-            f"**Agglomerative Hierarchical Clustering (Ward Linkage):** Deterministically grouped **{len(peers_df)}** members wanting *{act_choice}* "
-            f"into **{len(valid_pods)}** compact spatial-temporal pods (**{len(my_pod_peers)} members** in your local {loc_choice} ~{hour_choice}:00 pod)."
+            f"Deterministically grouped **{len(peers_df)}** members wanting *{act_choice}* "
+            f"into **{len(valid_pods)}**  pods (**{len(my_pod_peers)} members** in your local {loc_choice} ~{hour_choice}:00 pod)."
         )
         
         km_model = tribes_bundle["model"]
@@ -382,7 +382,7 @@ else:
             cat_enc.transform([[active_query["category"]]]) * 1.5
         ])
         my_tribe = km_model.predict(me_vec)[0]
-        st.success(f"**K-Means Interest Tribe Assignment (k-means++):** You belong to **Tribe #{my_tribe} ({loc_choice} {active_query['category']} Crew)**.")
+        st.success(f"You belong to **Tribe #{my_tribe} ({loc_choice} {active_query['category']} Crew)**.")
         
         st.markdown(f"#### 🟢 Your Active Micro-Pod ({loc_choice} • ~{hour_choice}:00)")
         if len(my_pod_peers) == 0:
